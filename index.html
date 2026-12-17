@@ -3,168 +3,350 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#071019">
-<meta name="description" content="SPJM Tech: servicio técnico y desarrollo de software en La Piedad, Michoacán.">
-<title>SPJM Tech — Tecnología que conecta</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js"}}</script>
+<meta name="theme-color" content="#d9d7c8">
+<meta name="description" content="SPJM Tech: servicio técnico de laptops y desarrollo de soluciones digitales en La Piedad, Michoacán.">
+<title>SPJM Tech — Un espacio para resolver</title>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"}}
+</script>
 <style>
-:root{--bg:#071019;--blue:#3995ff;--mint:#55e2c0;--white:#eff7fa;--muted:#aabcc9;--mono:"JetBrains Mono",monospace;--sans:"IBM Plex Sans",sans-serif}
-*{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth;scrollbar-color:#327d8a #071019}body{margin:0;min-width:320px;background:var(--bg);color:var(--white);font-family:var(--sans);overflow-x:hidden}a,button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}a{text-decoration:none}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
-#world{position:fixed;inset:0;z-index:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}#world.dragging{cursor:grabbing}#atmosphere{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 23%,rgba(1,6,12,.15) 72%,rgba(1,6,12,.42) 100%),linear-gradient(180deg,rgba(4,10,16,.33),transparent 20%,transparent 79%,rgba(3,9,15,.48))}
-#progressTop{position:fixed;z-index:20;left:0;top:0;width:100%;height:2px;background:#243441}#progressTop i{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--blue),var(--mint));box-shadow:0 0 12px var(--mint)}
-header{position:fixed;z-index:15;inset:0 0 auto;height:74px;padding:0 clamp(15px,3vw,44px);display:flex;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(180deg,rgba(4,10,16,.76),rgba(4,10,16,.06));backdrop-filter:blur(6px)}
-.brand{display:flex;gap:10px;align-items:center;flex:none}.brand-icon{width:36px;height:36px;display:grid;place-items:center;border:1px solid #55e2c0a6;border-radius:10px;color:var(--mint);font:800 14px var(--mono);box-shadow:0 0 20px #3995ff2a,inset 0 0 15px #55e2c012}.brand-type{font:800 12px var(--mono);letter-spacing:-.05em}.brand-type small{display:block;color:#91a7b7;font:400 8px var(--mono);letter-spacing:.15em;margin-top:3px}
-nav{display:flex;align-items:center;gap:clamp(12px,2vw,25px)}nav button,.mobile-nav button{border:0;background:none;color:#c7d6df;padding:8px 0;font:500 9px var(--mono);letter-spacing:.08em;position:relative}nav button:after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:1px;background:var(--mint);transition:right .2s}nav button:hover,nav button.active{color:var(--mint)}nav button:hover:after,nav button.active:after{right:0}
-.head-actions{display:flex;align-items:center;gap:8px}.control{border:1px solid #99b4c044;background:#081723c9;color:#d8e5eb;padding:9px 11px;font:500 8px var(--mono);letter-spacing:.06em;backdrop-filter:blur(12px)}.control:hover,.control.active{border-color:#55e2c0aa;color:var(--mint)}#menuButton{display:none}.volume{display:flex;align-items:center;gap:6px;color:#adbfcb;font:8px var(--mono)}.volume input{width:55px;accent-color:var(--mint)}.mobile-nav{display:none;position:fixed;z-index:18;right:14px;top:66px;width:200px;padding:8px;background:#081723f2;border:1px solid #7892a355;box-shadow:0 20px 45px #0009;backdrop-filter:blur(15px)}.mobile-nav.open{display:grid}.mobile-nav button{text-align:left;padding:12px;border-bottom:1px solid #ffffff15}.mobile-nav button:last-child{border:0}
-/* The page scroll is the timeline; content is rendered on physical 3D surfaces in the scene. */
-#timeline{position:relative;z-index:2;pointer-events:none}.chapter{height:100svh;min-height:580px;pointer-events:none}#scrollPrompt{position:fixed;z-index:8;left:clamp(15px,3vw,44px);bottom:25px;pointer-events:none;color:#c4d1d9;font:9px var(--mono);letter-spacing:.09em;text-shadow:0 2px 8px #000;transition:opacity .35s}#scrollPrompt strong{display:block;color:var(--mint);font-weight:500;margin-bottom:6px}.mouseIcon{display:inline-block;width:13px;height:20px;border:1px solid #c4d1d9;border-radius:9px;position:relative;vertical-align:middle;margin-right:8px}.mouseIcon:after{content:"";position:absolute;top:4px;left:5px;width:2px;height:5px;background:var(--mint);animation:scrollMark 1.25s infinite}@keyframes scrollMark{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(6px)}}
-#chapterHud{position:fixed;z-index:8;right:clamp(15px,3vw,44px);bottom:25px;display:flex;align-items:center;gap:10px;pointer-events:none;color:#c0ced7;font:8px var(--mono);letter-spacing:.08em;text-shadow:0 2px 8px #000}#chapterHud b{color:var(--mint);font-weight:500}#chapterHud .track{width:82px;height:2px;background:#334855}#chapterHud .track i{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--blue),var(--mint))}
-#toast{position:fixed;z-index:30;left:50%;bottom:76px;transform:translateX(-50%);max-width:calc(100% - 28px);padding:10px 14px;background:#081723f5;border:1px solid #55e2c077;color:#e4f1ef;font:9px var(--mono);text-align:center;opacity:0;visibility:hidden;transition:opacity .2s}#toast.show{opacity:1;visibility:visible}
-#fallback{display:none;position:fixed;z-index:4;inset:0;padding:100px 22px 30px;align-content:center;justify-items:center;text-align:center;background:radial-gradient(ellipse at 55% 20%,#173c50,#071019 72%)}#fallback.show{display:grid}#fallback h1{font:800 clamp(34px,8vw,72px)/.95 var(--mono);letter-spacing:-.07em;margin:12px 0}#fallback p{max-width:560px;color:var(--muted);line-height:1.7}#fallback .links{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}#fallback a{border:1px solid var(--mint);padding:12px 15px;font:600 10px var(--mono)}
-@media(max-width:850px){nav{display:none}#menuButton{display:block}.volume{display:none}}
-@media(max-width:620px){header{height:64px;padding:0 12px}.brand-icon{width:32px;height:32px}.brand-type{font-size:10px}.brand-type small{font-size:7px}.control{padding:8px 9px;font-size:7px}#scrollPrompt{left:13px;bottom:16px;font-size:8px}#chapterHud{right:12px;bottom:16px;gap:7px;font-size:7px}#chapterHud .track{width:45px}.chapter{min-height:540px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mouseIcon:after{animation:none}}
-.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+:root{--ink:#111a1c;--paper:#f4f1e7;--muted:#c7c6ba;--sage:#92a58d;--sand:#d9cdb8;--blue:#92b7c2;--line:rgba(241,239,225,.26);--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{background:var(--ink);scroll-behavior:smooth;scroll-snap-type:y mandatory;scroll-padding:0;scrollbar-color:#8b9a88 #151d1e}
+body{margin:0;min-width:320px;background:#111a1c;color:var(--paper);font-family:var(--sans);overflow-x:hidden}
+button,a{font:inherit;color:inherit}button{cursor:pointer}a{text-decoration:none}button:focus-visible,a:focus-visible{outline:2px solid #b6c8a9;outline-offset:5px}
+#world{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;opacity:0;transition:opacity 1s ease;touch-action:pan-y;cursor:grab}#world.dragging{cursor:grabbing}body.webgl-ready #world{opacity:1}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 30%,#e4e0d2,#9da99a 56%,#566763 100%);transition:opacity 1s}body.webgl-ready:before{opacity:0}
+#shade{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(8,14,13,.22),transparent 18%,transparent 77%,rgba(5,10,11,.32)),radial-gradient(ellipse at 50% 44%,transparent 43%,rgba(4,9,10,.22) 100%)}
+header{position:fixed;z-index:30;inset:0 0 auto;height:76px;padding:0 clamp(16px,4vw,58px);display:flex;align-items:center;justify-content:space-between;gap:18px;background:linear-gradient(180deg,rgba(13,21,20,.48),rgba(13,21,20,0));backdrop-filter:blur(3px)}
+.brand{display:flex;align-items:center;gap:12px;flex:none}.brand-mark{width:35px;height:35px;display:grid;place-items:center;border:1px solid rgba(239,235,216,.66);border-radius:50%;color:#f4f0e4;font:600 12px var(--mono);letter-spacing:-.1em}.brand-name{font:700 11px var(--mono);letter-spacing:.11em}.brand-name small{display:block;margin-top:4px;color:rgba(247,243,228,.74);font:500 8px var(--mono);letter-spacing:.15em}
+nav{display:flex;align-items:center;gap:clamp(12px,2vw,26px)}nav button,.mobile-nav button{position:relative;border:0;background:none;padding:10px 0;color:rgba(247,243,228,.84);font:600 8px var(--mono);letter-spacing:.1em}nav button:after{content:"";position:absolute;left:0;right:100%;bottom:3px;height:1px;background:#d8c8a9;transition:right .24s}nav button:hover,nav button.active{color:#fff}nav button.active:after,nav button:hover:after{right:0}
+.header-right{display:flex;align-items:center;gap:10px}.small-ctl{border:1px solid rgba(241,239,225,.3);border-radius:99px;background:rgba(12,20,19,.2);padding:10px 14px;color:#f6f1e4;font:600 8px var(--mono);letter-spacing:.08em;transition:background .25s,border-color .25s} .small-ctl:hover{background:rgba(241,239,225,.13);border-color:rgba(241,239,225,.7)}#menuButton{display:none}
+.mobile-nav{display:none;position:fixed;z-index:31;right:14px;top:66px;width:214px;padding:8px;border:1px solid rgba(241,239,225,.22);border-radius:12px;background:rgba(18,27,26,.94);backdrop-filter:blur(16px)}.mobile-nav.open{display:grid}.mobile-nav button{padding:13px 10px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08)}.mobile-nav button:last-child{border:0}
+#progress{position:fixed;z-index:32;top:0;left:0;width:100%;height:2px;background:rgba(240,235,219,.15)}#progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,#c4b69c,#a8b9a2)}
+#timeline{position:relative;z-index:3}.chapter{position:relative;height:100svh;min-height:650px;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;isolation:isolate}.chapter:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(6,12,13,.36),transparent 65%);opacity:.25}body.webgl-ready .chapter:after{opacity:0}
+.copy{position:absolute;z-index:4;max-width:min(510px,42vw);text-shadow:0 2px 22px rgba(0,0,0,.42);pointer-events:auto}.eyebrow{margin:0 0 14px;color:#d5c5a5;font:600 9px var(--mono);letter-spacing:.17em;text-transform:uppercase}.copy h1,.copy h2{margin:0;color:#f5f1e7;font-weight:520;letter-spacing:-.06em;line-height:.98}.copy h1{font-size:clamp(42px,6.3vw,86px)}.copy h2{font-size:clamp(38px,5.5vw,74px)}.copy h1 em,.copy h2 em{color:#c9d1b9;font-style:normal}.copy p{max-width:450px;color:rgba(245,242,230,.84);font-size:clamp(14px,1.28vw,17px);line-height:1.65;margin:17px 0 0}.copy .micro{margin-top:24px;color:#d0d3c4;font:600 9px var(--mono);letter-spacing:.12em}.copy .micro span{color:#d5c5a5}
+.action{display:inline-flex;align-items:center;gap:12px;margin-top:25px;padding:12px 0;border:0;border-bottom:1px solid rgba(213,197,165,.72);background:transparent;color:#f5f1e7;font:600 9px var(--mono);letter-spacing:.12em;text-transform:uppercase}.action:after{content:"↗";color:#d5c5a5;font-size:14px;transition:transform .2s}.action:hover:after{transform:translate(3px,-3px)}
+/* The first screen is an open courtyard, not a tech lobby. Copy stays outside the strongest silhouettes. */
+#inicio .entry-heading{top:13.5%;left:50%;width:min(560px,76vw);max-width:76vw;transform:translateX(-50%);text-align:center;text-shadow:none}.entry-heading .eyebrow{margin-bottom:12px;color:#526a58}.entry-heading h1{font-size:clamp(38px,5.3vw,70px);letter-spacing:-.065em;color:#293b32;text-shadow:0 2px 16px rgba(242,239,224,.32)}.entry-heading h1 em{color:#6a8068}.entry-heading p{margin:13px auto 0;max-width:420px;font-size:14px;color:#35493d;text-shadow:0 1px 8px rgba(242,239,224,.25)}
+.entry-choices{position:absolute;z-index:5;left:0;right:0;bottom:12.5%;display:grid;grid-template-columns:1fr 1fr;gap:clamp(70px,18vw,265px);padding:0 clamp(32px,9vw,148px);pointer-events:none}.entry-zone{display:block;width:100%;max-width:340px;padding:0;text-align:left;background:none;border:0;color:#f7f2e6;text-shadow:0 2px 18px rgba(0,0,0,.55);pointer-events:auto}.entry-zone:last-child{justify-self:end;text-align:left}.zone-kicker{display:block;color:#d7c9ae;font:600 9px var(--mono);letter-spacing:.16em;margin-bottom:8px}.entry-zone strong{display:block;font-size:clamp(22px,2.55vw,34px);font-weight:540;letter-spacing:-.045em}.entry-zone small{display:block;margin-top:7px;color:rgba(249,246,235,.83);font-size:12px;line-height:1.5;max-width:255px}.entry-zone .zone-link{display:inline-flex;align-items:center;gap:10px;margin-top:13px;color:#e2d4b9;font:600 8px var(--mono);letter-spacing:.13em}.entry-zone .zone-link:after{content:"↗";font-size:13px;transition:transform .2s}.entry-zone:hover .zone-link:after{transform:translate(3px,-3px)}.entry-zone:before{content:"";display:block;width:42px;height:1px;margin-bottom:14px;background:rgba(238,226,202,.72);transition:width .25s}.entry-zone:hover:before{width:74px}
+#hardware .copy{left:8%;bottom:17%;}.chapter-note{display:block;margin-top:25px;color:#c6b99e;font:600 9px var(--mono);letter-spacing:.14em}#software .copy{right:8%;bottom:17%;text-align:left}#software .copy p{max-width:420px}#software .chapter-note{color:#c4d2c4}
+#capacidades .copy{left:8%;top:16%}.cap-list{display:flex;gap:9px;flex-wrap:wrap;margin-top:25px}.cap-list span{border-left:1px solid var(--cap);padding:8px 11px;color:#e4e3d7;background:rgba(10,17,18,.22);font-size:11px}
+#proceso .copy{left:50%;top:14%;transform:translateX(-50%);max-width:660px;width:82vw;text-align:center}#proceso .copy p{margin-left:auto;margin-right:auto}.step-hint{display:flex;justify-content:center;gap:clamp(14px,3vw,34px);flex-wrap:wrap;margin-top:27px;color:#dddacc;font:600 9px var(--mono);letter-spacing:.1em}.step-hint span b{color:#d6c4a1;font-weight:600;margin-right:7px}
+#filosofia .copy{left:8%;bottom:17%;max-width:540px}#contacto .copy{left:50%;top:21%;transform:translateX(-50%);max-width:650px;width:82vw;text-align:center}#contacto .copy p{margin-left:auto;margin-right:auto}
+#hud{position:fixed;z-index:24;right:clamp(16px,4vw,58px);bottom:24px;display:flex;align-items:center;gap:12px;color:#ece9dd;font:600 8px var(--mono);letter-spacing:.09em;text-shadow:0 2px 10px #000}.hud-num{color:#d6c4a1}.hud-bar{height:2px;width:76px;background:#ddd8c344}.hud-bar i{display:block;width:0;height:100%;background:#d6c4a1}#scrollHint{position:fixed;z-index:24;left:clamp(16px,4vw,58px);bottom:23px;color:#e0ded2;font:600 8px var(--mono);letter-spacing:.12em;text-shadow:0 2px 10px #000;pointer-events:none}#scrollHint b{color:#d6c4a1;font-weight:600}.mobile-hint{display:none}
+#mode{position:fixed;z-index:24;right:clamp(16px,4vw,58px);top:88px;color:rgba(241,237,223,.65);font:600 7px var(--mono);letter-spacing:.16em;opacity:0;transition:opacity .4s}body.webgl-ready #mode{opacity:.8}
+#toast{position:fixed;z-index:50;left:50%;bottom:72px;transform:translateX(-50%);max-width:calc(100% - 30px);padding:12px 16px;background:rgba(17,27,27,.95);border:1px solid rgba(213,197,165,.52);border-radius:4px;color:#f0ecdf;font:500 11px var(--sans);line-height:1.5;opacity:0;visibility:hidden;transition:opacity .2s}#toast.show{opacity:1;visibility:visible}
+#fallback{display:none;position:fixed;z-index:10;inset:0;padding:110px 24px 90px;align-content:center;justify-items:center;text-align:center;color:#f4f0e6;background:radial-gradient(ellipse at 50% 20%,#637468,#182323 70%)}#fallback.show{display:grid}#fallback .fallback-brand{font:600 9px var(--mono);letter-spacing:.18em;color:#d8c9ae}#fallback h1{font-weight:520;font-size:clamp(42px,8vw,78px);line-height:.95;letter-spacing:-.06em;margin:16px 0}#fallback p{max-width:570px;color:#e0e1d5;line-height:1.7}#fallback .fallback-links{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;margin-top:20px}#fallback a{border-bottom:1px solid #d8c9ae;padding:10px 0;font:600 9px var(--mono);letter-spacing:.1em}
+@media(max-width:900px){nav{display:none}#menuButton{display:block}}
+@media(max-width:700px){header{height:64px;padding:0 13px}.brand-mark{width:32px;height:32px}.brand-name{font-size:10px}.brand-name small{font-size:7px}.small-ctl{padding:9px 11px;font-size:7px}.chapter{min-height:620px}.entry-heading{top:12%!important;width:88vw!important;max-width:88vw!important}.entry-heading h1{font-size:clamp(34px,9vw,48px)}.entry-heading p{font-size:12px;max-width:310px}.entry-choices{bottom:11%;padding:0 6%;gap:7vw;grid-template-columns:1fr 1fr}.entry-zone strong{font-size:20px}.entry-zone small{font-size:10px;max-width:150px}.zone-kicker{font-size:7px}.entry-zone .zone-link{font-size:7px}.copy{max-width:84vw!important}.copy h1{font-size:clamp(40px,11vw,58px)}.copy h2{font-size:clamp(36px,10vw,52px)}.copy p{font-size:13px;max-width:350px}.copy .eyebrow{font-size:8px}#hardware .copy{left:7%;bottom:15%}#software .copy{left:7%;right:auto;bottom:15%}#capacidades .copy,#filosofia .copy{left:7%;top:auto;bottom:15%}#proceso .copy,#contacto .copy{width:88vw;top:17%}.step-hint{gap:12px;font-size:8px}#scrollHint{left:13px;bottom:16px;font-size:7px}#scrollHint .wide-hint{display:none}.mobile-hint{display:inline}#hud{right:13px;bottom:16px;gap:7px;font-size:7px}.hud-bar{width:48px}#mode{display:none}}
+@media(max-width:390px){.entry-choices{gap:5vw;padding:0 5%}.entry-zone strong{font-size:18px}.entry-zone small{font-size:9px}.entry-zone .zone-link{font-size:6px}.entry-heading h1{font-size:34px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;scroll-snap-type:y proximity}.chapter{scroll-snap-stop:normal}#world{transition:none}.action:after,.entry-zone .zone-link:after{transition:none}}
 </style>
 </head>
 <body>
-<audio id="ambient" src="./spjm-lounge-original.mp3" preload="metadata" loop></audio>
-<canvas id="world" aria-label="Sala digital tridimensional de SPJM Tech. Usa el desplazamiento para avanzar por el recorrido y arrastra horizontalmente para mirar."></canvas><div id="atmosphere"></div><div id="progressTop"><i id="progressFill"></i></div>
+<canvas id="world" aria-label="Entorno tridimensional de SPJM Tech. Desliza hacia abajo para recorrer las zonas. En computadora puedes arrastrar horizontalmente para mirar alrededor."></canvas>
+<div id="shade"></div>
 <header>
- <a href="#inicio" class="brand" id="brandHome"><span class="brand-icon">S</span><span class="brand-type">SPJM TECH<small>LA PIEDAD · MICHOACÁN</small></span></a>
- <nav aria-label="Navegación principal"><button data-go="0" class="active">ENTRADA</button><button data-go="1">HARDWARE</button><button data-go="2">SOFTWARE</button><button data-go="3">CAPACIDADES</button><button data-go="6">CONTACTO</button></nav>
- <div class="head-actions"><button class="control" id="menuButton" aria-expanded="false">ZONAS +</button><label class="volume"><span>VOL</span><input id="volume" type="range" min="0" max="100" value="22" aria-label="Volumen de música"></label><button class="control" id="soundButton" aria-pressed="false">SONIDO OFF</button></div>
+ <a class="brand" href="#inicio" id="home"><span class="brand-mark">S</span><span class="brand-name">SPJM TECH<small>LA PIEDAD · MICHOACÁN</small></span></a>
+ <nav aria-label="Navegación principal"><button data-go="0" class="active">RECEPCIÓN</button><button data-go="1">HARDWARE</button><button data-go="2">SOFTWARE</button><button data-go="3">CAPACIDADES</button><button data-go="6">CONTACTO</button></nav>
+ <div class="header-right"><button class="small-ctl" id="menuButton" aria-expanded="false">ZONAS +</button><button class="small-ctl" id="homeButton">INICIO ↗</button></div>
 </header>
-<div class="mobile-nav" id="mobileNav"><button data-go="0">00 · ENTRADA</button><button data-go="1">01 · HARDWARE</button><button data-go="2">02 · SOFTWARE</button><button data-go="3">03 · CAPACIDADES</button><button data-go="4">04 · PROCESO</button><button data-go="5">05 · FILOSOFÍA</button><button data-go="6">06 · CONTACTO</button></div>
-<div id="scrollPrompt"><strong>ENTRA AL UNIVERSO SPJM</strong><span class="mouseIcon"></span>DESLIZA PARA RECORRER · ARRASTRA PARA MIRAR</div>
-<div id="chapterHud"><b id="chapterNumber">00 / 06</b><span id="chapterName">ENTRADA</span><span class="track"><i id="chapterFill"></i></span></div>
-<div id="toast" role="status" aria-live="polite"></div>
-<div id="fallback"><div style="font:500 10px 'JetBrains Mono';letter-spacing:.18em;color:#55e2c0">SPJM TECH / ACCESO ALTERNATIVO</div><h1>TECNOLOGÍA QUE CONECTA.</h1><p>Este navegador no pudo iniciar WebGL. Accede directamente a cualquiera de nuestras áreas.</p><div class="links"><a href="/servicio-tecnico">SERVICIO TÉCNICO ↗</a><a href="/software">SOFTWARE & DESARROLLO ↗</a></div></div>
-<main id="timeline" aria-label="Recorrido de SPJM Tech">
- <section class="chapter" id="inicio" aria-label="Entrada y dos especialidades"><h1 class="sr-only">SPJM Tech. Servicio técnico y software.</h1></section>
- <section class="chapter" id="hardware" aria-label="Servicio técnico"><h2 class="sr-only">Diagnóstico, reparación, mantenimiento, formateo y actualizaciones de laptops.</h2></section>
- <section class="chapter" id="software" aria-label="Software y desarrollo"><h2 class="sr-only">Páginas web, sistemas, aplicaciones y automatización.</h2></section>
- <section class="chapter" id="capacidades" aria-label="Capacidades y ejemplos"><h2 class="sr-only">Sistemas, experiencias web y automatización.</h2></section>
- <section class="chapter" id="proceso" aria-label="Proceso de trabajo"><h2 class="sr-only">Escuchamos, proponemos y resolvemos.</h2></section>
- <section class="chapter" id="filosofia" aria-label="Filosofía"><h2 class="sr-only">Tecnología útil, comunicación clara y resultados funcionales.</h2></section>
- <section class="chapter" id="contacto" aria-label="Contacto"><h2 class="sr-only">Contacta con SPJM Tech en La Piedad, Michoacán.</h2></section>
+<div class="mobile-nav" id="mobileNav"><button data-go="0">00 · RECEPCIÓN</button><button data-go="1">01 · HARDWARE</button><button data-go="2">02 · SOFTWARE</button><button data-go="3">03 · CAPACIDADES</button><button data-go="4">04 · PROCESO</button><button data-go="5">05 · FILOSOFÍA</button><button data-go="6">06 · CONTACTO</button></div>
+<div id="mode">SPJM · WEBGL ENVIRONMENT</div>
+<main id="timeline" aria-label="Experiencia inmersiva SPJM Tech">
+ <section class="chapter" id="inicio" aria-label="Recepción de SPJM Tech">
+  <div class="copy entry-heading"><p class="eyebrow">UN ESPACIO PROPIO · LA PIEDAD, MICHOACÁN</p><h1>Un lugar para<br><em>resolver.</em></h1><p>Dos especialidades, un mismo propósito: hacer que la tecnología funcione mejor.</p></div>
+  <div class="entry-choices">
+   <button class="entry-zone" data-go="1"><span class="zone-kicker">01 / HARDWARE</span><strong>Servicio técnico</strong><small>Diagnóstico, mantenimiento y mejora de laptops.</small><span class="zone-link">EXPLORAR EL ESPACIO</span></button>
+   <button class="entry-zone" data-go="2"><span class="zone-kicker">02 / SOFTWARE</span><strong>Desarrollo digital</strong><small>Web, sistemas y soluciones para necesidades reales.</small><span class="zone-link">EXPLORAR EL ESPACIO</span></button>
+  </div>
+ </section>
+ <section class="chapter" id="hardware" aria-label="Servicio técnico de hardware">
+  <div class="copy"><p class="eyebrow">01 / HARDWARE & SUPPORT</p><h2>Cuidamos lo que<br><em>te conecta.</em></h2><p>Diagnóstico, mantenimiento y reparación de laptops. Un servicio cuidadoso, explicado con claridad y enfocado en que tu equipo vuelva a funcionar como debe.</p><span class="chapter-note">DIAGNÓSTICO · MANTENIMIENTO · ACTUALIZACIONES</span><button class="action" data-service="hardware">CONOCER SERVICIOS</button></div>
+ </section>
+ <section class="chapter" id="software" aria-label="Software y desarrollo">
+  <div class="copy"><p class="eyebrow">02 / SOFTWARE & DEVELOPMENT</p><h2>Ideas que se<br>vuelven <em>soluciones.</em></h2><p>Diseñamos experiencias web y herramientas digitales para organizar procesos, conectar información y resolver necesidades reales.</p><span class="chapter-note">WEB · SISTEMAS · AUTOMATIZACIÓN</span><button class="action" data-service="software">EXPLORAR DESARROLLO</button></div>
+ </section>
+ <section class="chapter" id="capacidades" aria-label="Capacidades SPJM">
+  <div class="copy"><p class="eyebrow">03 / CAPACIDADES</p><h2>De la idea<br>a lo <em>funcional.</em></h2><p>Soluciones pensadas para el uso diario: interfaces claras, información ordenada y procesos más sencillos.</p><div class="cap-list"><span style="--cap:#d7c5a5">Sistemas de gestión</span><span style="--cap:#b7c8b1">Experiencias web</span><span style="--cap:#a9c2ca">Automatización</span></div></div>
+ </section>
+ <section class="chapter" id="proceso" aria-label="Proceso de trabajo">
+  <div class="copy"><p class="eyebrow">04 / CÓMO TRABAJAMOS</p><h2>Un proceso<br><em>claro.</em></h2><p>Escuchamos lo que necesitas, proponemos una solución realista y trabajamos para entregar algo útil y bien resuelto.</p><div class="step-hint"><span><b>01</b> ESCUCHAMOS</span><span><b>02</b> PROPONEMOS</span><span><b>03</b> RESOLVEMOS</span></div></div>
+ </section>
+ <section class="chapter" id="filosofia" aria-label="Filosofía SPJM">
+  <div class="copy"><p class="eyebrow">05 / FILOSOFÍA SPJM</p><h2>Tecnología<br>que <em>resuelve.</em></h2><p>Creemos en soluciones útiles, comunicación directa y atención a los detalles. La tecnología debe facilitar las cosas, no complicarlas.</p><span class="chapter-note">ÚTIL · CLARA · BIEN HECHA</span></div>
+ </section>
+ <section class="chapter" id="contacto" aria-label="Contacto SPJM">
+  <div class="copy"><p class="eyebrow">06 / CONTACTO</p><h2>Hablemos de<br>tu <em>proyecto.</em></h2><p>Cuéntanos qué necesitas. Podemos ayudarte con tu equipo o con una solución digital.</p><button class="action" id="contactButton">INICIAR CONVERSACIÓN</button></div>
+ </section>
 </main>
+<div id="scrollHint"><b>SCROLL</b><span class="wide-hint"> PARA RECORRER · PARADA EN CADA ESPACIO</span><span class="mobile-hint">DESLIZA PARA RECORRER</span></div>
+<div id="hud"><span class="hud-num" id="chapterNo">00 / 06</span><span id="chapterName">RECEPCIÓN</span><span class="hud-bar"><i id="chapterBar"></i></span></div>
+<div id="progress"><i></i></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="fallback"><div class="fallback-brand">SPJM TECH · LA PIEDAD</div><h1>Un lugar para<br>resolver.</h1><p>La experiencia tridimensional no pudo iniciarse en este navegador. Aun así, puedes entrar directamente a las dos áreas principales.</p><div class="fallback-links"><a href="/servicio-tecnico">SERVICIO TÉCNICO ↗</a><a href="/software">SOFTWARE & DESARROLLO ↗</a></div></div>
+<script>
+(()=>{const showFallback=()=>{if(!document.body.classList.contains('webgl-ready'))document.getElementById('fallback')?.classList.add('show')};window.addEventListener('error',showFallback);window.addEventListener('unhandledrejection',showFallback);})();
+</script>
 <script type="module">
 import * as THREE from 'three';
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const isMobile=matchMedia('(max-width:700px)').matches, reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const chapterNames=['ENTRADA','HARDWARE','SOFTWARE','CAPACIDADES','PROCESO','FILOSOFÍA','CONTACTO'];
-const chapterIds=['inicio','hardware','software','capacidades','proceso','filosofia','contacto'];
-const chapterColors=[0x55e2c0,0x3995ff,0x55e2c0,0x8d82ff,0x3995ff,0x55e2c0,0x72d8d0];
-// Add your real contact details here before publishing.
+
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
+const mobile=matchMedia('(max-width:700px)').matches;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const chapters=$$('.chapter');
+const names=['RECEPCIÓN','HARDWARE','SOFTWARE','CAPACIDADES','PROCESO','FILOSOFÍA','CONTACTO'];
+// Cambia estas rutas y datos antes de publicar si las páginas de servicio ya existen.
+const SERVICE_LINKS={hardware:'/servicio-tecnico',software:'/software'};
 const CONTACT={whatsapp:'',email:''};
-let renderer,scene,camera,clock,floorMesh,floorBase,particles,particlesBase,stageLights=[];
-let targetProgress=0,smoothProgress=0,lookX=0,lookY=0,pointerX=0,pointerY=0,dragging=false,dragStart=null,dragDistance=0,audioEnabled=false,audioRAF=0;
-const stageRoots=Array.from({length:7},()=>[]),hitTargets=[],raycaster=new THREE.Raycaster(),pointerNdc=new THREE.Vector2();
-const vec=(p)=>new THREE.Vector3(p[0],p[1],p[2]);
-const metal=(color,rough=.28,metalness=.7,emissive=0,glow=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness,emissive,emissiveIntensity:glow});
-function box(parent,x,y,z,w,h,d,material){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);parent.add(m);return m}
-function tube(parent,points,r,color,opacity=.8){const path=new THREE.CatmullRomCurve3(points.map(vec));const m=new THREE.Mesh(new THREE.TubeGeometry(path,Math.max(48,points.length*10),r,8,false),new THREE.MeshBasicMaterial({color,transparent:opacity<1,opacity,depthWrite:false}));parent.add(m);return m}
-function addStage(stage,object){stageRoots[stage].push(object);object.userData.stage=stage;object.visible=stage===0;return object}
-function addStageRoot(stage){const g=new THREE.Group();scene.add(g);addStage(stage,g);return g}
-function rounded(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
-function wrap(ctx,text,width){const out=[];let line='';for(const word of text.split(/\s+/)){const test=line?line+' '+word:word;if(ctx.measureText(test).width>width&&line){out.push(line);line=word}else line=test}if(line)out.push(line);return out}
+let renderer,scene,camera,clock,positionCurve,targetCurve;
+let targetProgress=0,smoothProgress=0,dragging=false,dragStart=null,lookX=0,lookY=0,pointerX=0,pointerY=0;
+const animated=[],stageLights=[],clickTargets=[],raycaster=new THREE.Raycaster(),pointerNdc=new THREE.Vector2();
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const mat=(color,roughness=.7,metalness=.03,extra={})=>new THREE.MeshStandardMaterial({color,roughness,metalness,...extra});
+const add=(parent,mesh)=>{mesh.castShadow=!mobile;mesh.receiveShadow=true;parent.add(mesh);return mesh};
+const addBox=(parent,x,y,z,w,h,d,material,rotationY=0)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);m.rotation.y=rotationY;return add(parent,m)};
+function addTube(parent,points,radius,colorOrMaterial,opacity=1){const curve=new THREE.CatmullRomCurve3(points.map(p=>Array.isArray(p)?V(...p):p));const material=colorOrMaterial?.isMaterial?colorOrMaterial:new THREE.MeshStandardMaterial({color:colorOrMaterial,roughness:.48,metalness:.12,transparent:opacity<1,opacity,depthWrite:opacity>=1});return add(parent,new THREE.Mesh(new THREE.TubeGeometry(curve,Math.max(36,points.length*8),radius,10,false),material))}
+const addAnimated=(object,{speed=0,floatAmp=0,turn=0}={})=>{animated.push({object,speed,floatAmp,turn,baseY:object.position.y});return object};
 
-// Typography is baked into the face of real scene objects: glass wayfinding, wall signs and exhibits.
-function makeSignTexture(d){const c=document.createElement('canvas');c.width=1400;c.height=900;const x=c.getContext('2d');const accent=d.accent||'#55e2c0';
- const light=!!d.light;const scale=isMobile?1.16:1;const bg=x.createLinearGradient(0,0,1400,900);if(light){bg.addColorStop(0,'#f0e9e5');bg.addColorStop(.56,'#dce5e3');bg.addColorStop(1,'#bdced0')}else{bg.addColorStop(0,'#11293a');bg.addColorStop(.52,'#0a1a28');bg.addColorStop(1,'#07131f')}x.fillStyle=bg;rounded(x,8,8,1384,884,24);x.fill();
- x.strokeStyle=light?'rgba(16,39,51,.28)':'rgba(177,217,227,.32)';x.lineWidth=2;x.stroke();x.fillStyle=accent;x.fillRect(58,62,8,54);
- x.font='600 27px "JetBrains Mono",monospace';x.fillStyle=accent;x.fillText((d.kicker||'SPJM TECH').toUpperCase(),94,103);
- // Title is large, deliberately short, and gets its own visual zone.
- const titleLines=(d.title||'').split('\n');let titleSize=(d.titleSize||78)*scale;if(titleLines.length>2)titleSize=Math.min(titleSize,isMobile?69:67);
- x.font=`800 ${titleSize}px "JetBrains Mono",monospace`;x.fillStyle=light?'#10232d':'#f2f8fa';x.shadowColor=accent;x.shadowBlur=11;let titleY=d.titleY||265;titleLines.slice(0,3).forEach(line=>{x.fillText(line,94,titleY);titleY+=titleSize*1.1});x.shadowBlur=0;
- let bodyY=titleY+22;x.font=`500 ${(d.bodySize||40)*scale}px "IBM Plex Sans",sans-serif`;x.fillStyle=light?'#263c46':'#d0dde5';const bodyLines=[];for(const p of (d.body||'').split('\n'))bodyLines.push(...wrap(x,p,1210));bodyLines.slice(0,d.bodyMaxLines||2).forEach(line=>{x.fillText(line,98,bodyY);bodyY+=50});
- if(d.items?.length){let y=Math.max(bodyY+10,d.itemY||600);const fs=(d.itemSize||32)*(isMobile?1.1:1);x.font=`600 ${fs}px "IBM Plex Sans",sans-serif`;for(const item of d.items.slice(0,d.maxItems||3)){x.fillStyle=accent;x.beginPath();x.arc(105,y-10,6,0,Math.PI*2);x.fill();x.fillStyle=light?'#182f38':'#edf5f8';x.fillText(item,128,y);y+=47}}
- if(d.action){x.fillStyle=accent;x.font='700 29px "JetBrains Mono",monospace';x.fillText(d.action.toUpperCase()+'  ↗',98,842);x.fillStyle=light?'rgba(20,48,57,.35)':'rgba(190,220,232,.42)';x.fillRect(98,858,1190,2)}
- x.font='500 18px "JetBrains Mono",monospace';x.fillStyle=light?'rgba(25,53,62,.58)':'rgba(195,216,227,.62)';x.textAlign='right';x.fillText('SPJM TECH  /  LA PIEDAD · MX',1300,875);x.textAlign='left';
- // etched navigation marks stay near the edges, not behind the message
- x.fillStyle=light?'rgba(24,56,67,.28)':'rgba(190,220,232,.43)';for(let i=0;i<7;i++)x.fillRect(1314,150+i*45,18+(i%3)*12,2);
- const texture=new THREE.CanvasTexture(c);texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=8;return texture}
-function physicalPanel(parent,opt){const {stage=0,x=0,y=2.5,z=0,w=4.9,h=3.2,accent=0x55e2c0,rot=0,onClick=null}=opt;const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=rot;parent.add(g);
- const backing=box(g,0,0,-.1,w+.2,h+.2,.23,metal(opt.light?0xd3dddb:0x142c3d,opt.light?.48:.22,opt.light?.22:.83,opt.light?0x233b43:accent,opt.light?.02:.16));
- const face=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:makeSignTexture({...opt,accent:'#'+new THREE.Color(accent).getHexString()}),toneMapped:false,side:THREE.DoubleSide}));face.position.z=.025;g.add(face);
- const edge=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w+.22,h+.22,.25)),new THREE.LineBasicMaterial({color:accent,transparent:true,opacity:.9}));edge.position.z=-.1;g.add(edge);
- // physical mounting rails, fasteners and a subtle status lamp
- box(g,0,h/2+.18,0,w*.64,.035,.18,metal(accent,.2,.8,accent,.65));
- for(const sx of [-w*.45,w*.45])for(const sy of [-h*.42,h*.42]){const screw=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.035,12),metal(0xb5cbd5,.2,.9));screw.rotation.x=Math.PI/2;screw.position.set(sx,sy,.09);g.add(screw)}
- const lamp=new THREE.Mesh(new THREE.SphereGeometry(.055,12,10),new THREE.MeshBasicMaterial({color:accent}));lamp.position.set(w/2-.18,h/2-.18,.12);g.add(lamp);
- const hit=new THREE.Mesh(new THREE.PlaneGeometry(w*.96,h*.95),new THREE.MeshBasicMaterial({transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));hit.position.z=.08;g.add(hit);if(onClick)hitTargets.push({mesh:hit,group:g,onClick});return g}
-function labelStrip(parent,x,y,z,text,color=0x55e2c0,width=2.6){const g=new THREE.Group();g.position.set(x,y,z);parent.add(g);const c=document.createElement('canvas');c.width=900;c.height=180;const x2=c.getContext('2d');x2.fillStyle='#0a1d2b';x2.fillRect(0,0,900,180);x2.fillStyle='#'+new THREE.Color(color).getHexString();x2.fillRect(0,0,8,180);x2.font='700 54px "JetBrains Mono",monospace';x2.fillStyle='#f0f7fa';x2.fillText(text.toUpperCase(),42,108);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const p=new THREE.Mesh(new THREE.PlaneGeometry(width,.52),new THREE.MeshBasicMaterial({map:t,toneMapped:false,transparent:false}));g.add(p);return g}
-function orb(parent,x,y,z,r,color){const m=new THREE.Mesh(new THREE.IcosahedronGeometry(r,2),new THREE.MeshPhysicalMaterial({color,metalness:.68,roughness:.16,emissive:color,emissiveIntensity:.6,wireframe:true}));m.position.set(x,y,z);m.userData.floatY=y;m.userData.floatAmp=.12;parent.add(m);return m}
+// Subtle, reusable surface maps: stone grain and warm timber are visible close up, not noisy from afar.
+function noiseTexture(base='#bdb7a8',grain='#888578',seed=1){
+ const c=document.createElement('canvas');c.width=512;c.height=512;const x=c.getContext('2d');x.fillStyle=base;x.fillRect(0,0,512,512);
+ let n=seed;const rnd=()=>{n=(n*1664525+1013904223)>>>0;return n/4294967296};
+ for(let i=0;i<7000;i++){const a=.025+rnd()*.09;x.fillStyle=grain;x.globalAlpha=a;x.beginPath();const r=.3+rnd()*2.8;x.ellipse(rnd()*512,rnd()*512,r,rnd()*1.8+.3,rnd()*Math.PI,0,Math.PI*2);x.fill()}
+ x.globalAlpha=1;const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2,2);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;
+}
+function woodTexture(){const c=document.createElement('canvas');c.width=512;c.height=256;const x=c.getContext('2d');x.fillStyle='#8d7455';x.fillRect(0,0,512,256);for(let i=0;i<95;i++){const y=Math.random()*256;x.strokeStyle=i%4?'#b59a71':'#5e4e3c';x.globalAlpha=.08+Math.random()*.15;x.lineWidth=.5+Math.random()*2;x.beginPath();x.moveTo(0,y);x.bezierCurveTo(140,y-8,340,y+12,512,y+(Math.random()-.5)*14);x.stroke()}x.globalAlpha=1;const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2,1);t.colorSpace=THREE.SRGBColorSpace;return t}
+const stoneMap=noiseTexture('#c9c2b2','#817e70',4),darkStoneMap=noiseTexture('#323b38','#0b1111',7),woodMap=woodTexture();
+const limestone=mat(0xd9d1c0,.88,.02,{map:stoneMap,bumpMap:stoneMap,bumpScale:.035});
+const warmStone=mat(0xb8a88f,.9,.02,{map:noiseTexture('#b6a58d','#74624d',8),bumpMap:stoneMap,bumpScale:.045});
+const darkLimestone=mat(0x444b45,.9,.02,{map:darkStoneMap,bumpMap:darkStoneMap,bumpScale:.045});
+const timber=mat(0xa17f58,.64,.05,{map:woodMap,bumpMap:woodMap,bumpScale:.025});
+const paleTimber=mat(0xc2a77c,.66,.04,{map:woodMap,bumpMap:woodMap,bumpScale:.018});
+const agedMetal=mat(0x8d826c,.38,.58);
+const leafMat=mat(0x73876c,.88,.0,{side:THREE.DoubleSide});
+const leafLight=mat(0x9aa88a,.88,.0,{side:THREE.DoubleSide});
+const glassMat=new THREE.MeshPhysicalMaterial({color:0xb7c9c0,roughness:.12,metalness:.02,transmission:.6,thickness:.18,transparent:true,opacity:.34,clearcoat:1,side:THREE.DoubleSide});
+const darkGlass=new THREE.MeshPhysicalMaterial({color:0x78918a,roughness:.18,metalness:.08,transmission:.28,thickness:.22,transparent:true,opacity:.36,clearcoat:1,side:THREE.DoubleSide});
 
+function makeCurvedWall(parent,points,height,thickness,material,segments=56){
+ const curve=new THREE.CatmullRomCurve3(points.map(p=>V(p[0],0,p[1])),false,'centripetal');
+ const positions=[],uvs=[],indices=[];
+ for(const side of [-1,1]){
+  const base=positions.length/3;
+  for(let i=0;i<=segments;i++){
+   const u=i/segments,p=curve.getPointAt(u),tan=curve.getTangentAt(u).normalize(),normal=V(-tan.z,0,tan.x).multiplyScalar(side*thickness/2);
+   for(let j=0;j<2;j++){positions.push(p.x+normal.x,j?height:0,p.z+normal.z);uvs.push(u*5,j*1.8)}
+  }
+  for(let i=0;i<segments;i++){const a=base+i*2,b=a+2; if(side===-1)indices.push(a,b,b+1,a,b+1,a+1);else indices.push(a,b+1,b,a,a+1,b+1)}
+ }
+ // Close the upper and lower edges, making the wall a physical solid rather than a single plane.
+ for(let i=0;i<segments;i++){
+  const a=i*2,b=a+2,c=(segments+1)*2+a,d=c+2;
+  indices.push(a,c,d,a,d,b);indices.push(a+1,b+1,d+1,a+1,d+1,c+1);
+ }
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));g.setIndex(indices);g.computeVertexNormals();return add(parent,new THREE.Mesh(g,material));
+}
+function makeArch(parent,{x=0,y=0,z=0,w=4.4,h=5.0,depth=.46,material=limestone,rotationY=0,innerW=.66,innerH=.84}={}){
+ const shape=new THREE.Shape();shape.moveTo(-w/2,0);shape.lineTo(-w/2,h*.62);shape.bezierCurveTo(-w*.54,h*1.08,w*.36,h*1.12,w/2,h*.66);shape.lineTo(w/2,0);shape.closePath();
+ const hole=new THREE.Path();hole.moveTo(-w*innerW/2,0);hole.lineTo(w*innerW/2,0);hole.lineTo(w*innerW/2,h*innerH*.66);hole.bezierCurveTo(w*innerW*.38,h*innerH*1.12,-w*innerW*.56,h*innerH*1.12,-w*innerW/2,h*innerH*.62);hole.lineTo(-w*innerW/2,0);hole.closePath();shape.holes.push(hole);
+ const geo=new THREE.ExtrudeGeometry(shape,{depth,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:.065,bevelThickness:.055,curveSegments:28});const m=new THREE.Mesh(geo,material);m.position.set(x,y,z);m.rotation.y=rotationY;return add(parent,m);
+}
+function makeLeafCanopy(parent,{x=0,y=6.55,z=-2.8,length=15,width=4.1,phase=0,material=limestone}={}){
+ const nu=48,nv=18,positions=[],uvs=[],indices=[];
+ for(let i=0;i<=nu;i++){
+  const u=i/nu,shape=Math.pow(Math.max(.001,Math.sin(Math.PI*u)),.72),centerX=x+(u-.5)*length,centerZ=z+.32*Math.sin(u*Math.PI*1.7+phase),centerY=y+.3*Math.sin(u*Math.PI*2+phase);
+  for(let j=0;j<=nv;j++){
+   const v=j/nv*2-1,half=width*shape;
+   const px=centerX+v*half*.22,pz=centerZ+v*half,py=centerY+.48*Math.sin(Math.PI*u)*(1-v*v)-.48*v*v+.12*Math.sin(u*6+phase)*v;
+   positions.push(px,py,pz);uvs.push(u,v*.5+.5);
+  }
+ }
+ for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const a=i*(nv+1)+j,b=a+nv+1;indices.push(a,b,a+1,b,b+1,a+1)}
+ const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));geo.setIndex(indices);geo.computeVertexNormals();return add(parent,new THREE.Mesh(geo,material));
+}
+function makeIrregularPool(parent,x,z,w,d,material){
+ const s=new THREE.Shape();s.moveTo(-w*.52,-d*.08);s.bezierCurveTo(-w*.53,-d*.4,-w*.24,-d*.55,w*.02,-d*.47);s.bezierCurveTo(w*.31,-d*.57,w*.56,-d*.26,w*.49,d*.03);s.bezierCurveTo(w*.44,d*.37,w*.14,d*.54,-w*.12,d*.44);s.bezierCurveTo(-w*.42,d*.37,-w*.58,d*.18,-w*.52,-d*.08);
+ const geo=new THREE.ShapeGeometry(s,40),mesh=new THREE.Mesh(geo,material);mesh.rotation.x=-Math.PI/2;mesh.position.set(x,.045,z);mesh.receiveShadow=true;parent.add(mesh);
+ const edge=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[x-w*.52,.05,z-d*.08],[x-w*.48,.05,z-d*.4],[x-w*.2,.05,z-d*.52],[x+w*.1,.05,z-d*.46],[x+w*.49,.05,z-d*.1],[x+w*.45,.05,z+d*.28],[x+w*.1,.05,z+d*.5],[x-w*.25,.05,z+d*.42],[x-w*.52,.05,z-d*.08]].map(p=>V(...p)),true,'centripetal'),.035,72,8,false),new THREE.MeshStandardMaterial({color:0xbeb39e,roughness:.94}));parent.add(edge);return mesh;
+}
+function makeTree(parent,x,y,z,scale=1){
+ const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(scale);parent.add(g);
+ const branch=(pts,r,material=warmStone)=>{const c=new THREE.CatmullRomCurve3(pts.map(p=>V(...p)));const m=new THREE.Mesh(new THREE.TubeGeometry(c,36,r,10,false),material);add(g,m);return m};
+ branch([[0,0,0],[-.12,.8,0],[.16,1.65,.05],[.12,2.45,0],[.4,3.2,-.05]],.16,mat(0x806f59,.93,.0));
+ branch([[.12,1.6,.05],[-.45,2.15,.08],[-1.0,2.68,.08],[-1.35,3.15,.05]],.085,mat(0x806f59,.93,.0));
+ branch([[.18,2.2,.02],[.72,2.65,-.04],[1.05,3.18,-.12],[1.42,3.55,-.08]],.075,mat(0x806f59,.93,.0));
+ branch([[.36,2.85,0],[.05,3.28,.05],[-.12,3.7,.1]],.06,mat(0x806f59,.93,.0));
+ const leafGeo=new THREE.SphereGeometry(1,10,8),count=58,inst=new THREE.InstancedMesh(leafGeo,leafMat,count),dummy=new THREE.Object3D();
+ for(let i=0;i<count;i++){const a=i*2.39996,rad=.45+Math.sqrt(i/count)*1.35,yy=2.7+(i%11)*.105;dummy.position.set(Math.cos(a)*rad,yy,Math.sin(a*.83)*rad*.42);dummy.rotation.set(Math.sin(a)*.45,a,Math.cos(a)*.28);dummy.scale.set(.17+Math.random()*.09,.09+Math.random()*.04,.32+Math.random()*.12);dummy.updateMatrix();inst.setMatrixAt(i,dummy.matrix)}inst.instanceMatrix.needsUpdate=true;g.add(inst);
+ const planter=new THREE.Mesh(new THREE.SphereGeometry(1,28,20),warmStone);planter.position.y=.05;planter.scale.set(.9,.32,.82);add(g,planter);return g;
+}
+function makePebbles(parent,x,z,amount=9,span=3,material=warmStone){for(let i=0;i<amount;i++){const rock=new THREE.Mesh(new THREE.IcosahedronGeometry(.35+Math.random()*.32,2),material);rock.position.set(x+(Math.random()-.5)*span,.07,z+(Math.random()-.5)*span*.8);rock.scale.set(1.2+Math.random()*.5,.45+Math.random()*.35,.8+Math.random()*.5);rock.rotation.y=Math.random()*Math.PI;add(parent,rock)}}
+function makeOvalTop(parent,x,y,z,w,d,material){const s=new THREE.Shape();s.moveTo(-w*.48,-d*.08);s.bezierCurveTo(-w*.56,-d*.48,-w*.23,-d*.55,w*.03,-d*.48);s.bezierCurveTo(w*.38,-d*.56,w*.56,-d*.27,w*.49,d*.08);s.bezierCurveTo(w*.38,d*.48,w*.12,d*.54,-w*.12,d*.48);s.bezierCurveTo(-w*.4,d*.43,-w*.57,d*.18,-w*.48,-d*.08);
+ const geo=new THREE.ExtrudeGeometry(s,{depth:.16,bevelEnabled:true,bevelSegments:4,steps:1,bevelSize:.08,bevelThickness:.06,curveSegments:24});const m=new THREE.Mesh(geo,material);m.rotation.x=-Math.PI/2;m.position.set(x,y,z);return add(parent,m)}
+function makeLaptop(parent,x,y,z,scale=1,screenColor=0x354b4a){
+ const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(scale);parent.add(g);
+ const aluminum=mat(0x8d9690,.27,.68),darkScreen=mat(screenColor,.27,.28,{emissive:screenColor,emissiveIntensity:.12});
+ const base=addBox(g,0,.08,0,2.0,.12,1.35,aluminum);base.rotation.x=-.035;
+ const lid=addBox(g,0,.79,-.57,1.96,1.34,.09,aluminum);lid.rotation.x=-.1;
+ const scr=addBox(g,0,.79,-.518,1.78,1.16,.018,darkScreen);scr.rotation.x=-.1;
+ const screenGlow=new THREE.Mesh(new THREE.PlaneGeometry(1.65,1.03),new THREE.MeshBasicMaterial({color:0x9bb1a5,transparent:true,opacity:.78}));screenGlow.position.set(0,.8,-.503);screenGlow.rotation.x=-.1;g.add(screenGlow);
+ for(let r=0;r<4;r++)for(let c=0;c<12;c++)addBox(g,-.81+c*.147,.151,.38-r*.16,.11,.012,.075,mat(0x4f5a56,.75,.15));return g;
+}
+function makeScreenTexture(title='SPJM',sub='Sistemas · diseño · datos'){
+ const c=document.createElement('canvas');c.width=1024;c.height=640;const x=c.getContext('2d');const gr=x.createLinearGradient(0,0,1024,640);gr.addColorStop(0,'#293d39');gr.addColorStop(.55,'#587266');gr.addColorStop(1,'#b3bda5');x.fillStyle=gr;x.fillRect(0,0,1024,640);
+ x.fillStyle='rgba(236,234,215,.92)';x.font='600 36px Arial';x.fillText(title,70,86);x.fillStyle='rgba(236,234,215,.72)';x.font='26px Arial';x.fillText(sub,70,128);
+ x.strokeStyle='rgba(239,235,215,.5)';x.lineWidth=2;x.beginPath();x.moveTo(70,164);x.lineTo(954,164);x.stroke();
+ for(let i=0;i<5;i++){const yy=230+i*72;x.fillStyle='rgba(233,232,215,.12)';x.fillRect(70,yy,884,48);x.fillStyle='rgba(236,234,215,.74)';x.fillRect(90,yy+16,180+Math.sin(i+1)*50,7);x.fillStyle='rgba(205,220,190,.75)';x.fillRect(720,yy+12,160*(.45+Math.random()*.4),18)}
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;
+}
+function makeScreen(parent,x,y,z,w,h,texture){const frame=addBox(parent,x,y,z,w+.16,h+.16,.12,mat(0x333d38,.32,.35));const face=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:texture,toneMapped:false}));face.position.set(x,y,z+.067);parent.add(face);return frame}
+function addHotspot(parent,x,y,z,w,h,onClick){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));m.position.set(x,y,z);parent.add(m);clickTargets.push({mesh:m,root:parent,onClick});return m}
+
+// FIRST SPACE: open limestone courtyard, curved canopy, water, one planted tree and two inhabited pavilions.
+function createReception(){
+ const g=new THREE.Group();scene.add(g);
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(25,25,36,36),mat(0xc5c0b0,.93,.0,{map:stoneMap,bumpMap:stoneMap,bumpScale:.025}));floor.rotation.x=-Math.PI/2;floor.position.set(0,-.055,-1.1);add(g,floor);
+ // The room is shaped by a continuous, gently bending wall rather than a rectangular rear facade.
+ makeCurvedWall(g,[[-9,-7.8],[-7.4,-7.25],[-4.5,-7.0],[-1.5,-7.45],[1.5,-7.35],[4.5,-7.0],[7.3,-7.35],[9,-8.0]],5.7,.42,limestone,80);
+ makeCurvedWall(g,[[-10,-1.9],[-9.2,-.2],[-8.5,2.6],[-7.2,4.3]],4.8,.38,limestone,36);
+ makeCurvedWall(g,[[10,-2.0],[9.1,-.25],[8.3,2.4],[7.1,4.0]],4.8,.38,limestone,36);
+ // A leaf-like shell gives the reception its silhouette; there are no octagonal crowns or glowing rings.
+ makeLeafCanopy(g,{x:0,y:6.2,z:-2.0,length:16.8,width:4.4,phase:.1,material:limestone});
+ makeLeafCanopy(g,{x:-1.0,y:6.05,z:-4.6,length:11.5,width:2.9,phase:2.1,material:warmStone});
+ // Organic, branching stone supports hold the canopy.
+ const supportMat=mat(0xb7aa92,.88,.02);const support=(pts,r)=>{const c=new THREE.CatmullRomCurve3(pts.map(p=>V(...p)));add(g,new THREE.Mesh(new THREE.TubeGeometry(c,48,r,12,false),supportMat))};
+ support([[-7.1,0,-3.9],[-7.0,1.5,-3.8],[-6.5,3.0,-3.1],[-5.8,5.5,-2.1]],.24);
+ support([[7.2,0,-4.0],[7.0,1.8,-3.9],[6.45,3.4,-3.0],[5.7,5.55,-2.0]],.24);
+ // Open arched thresholds: Hardware is warm wood and tools; Software is glass, light and a working screen.
+ makeArch(g,{x:-4.35,y:0,z:-5.15,w:5.25,h:5.0,depth:.48,material:warmStone,innerW:.72,innerH:.86});
+ makeArch(g,{x:4.35,y:0,z:-5.15,w:5.25,h:5.0,depth:.48,material:limestone,innerW:.72,innerH:.86});
+ // Hardware bay: timber repair table, open laptop, tool rail and a task lamp.
+ makeCurvedWall(g,[[-7.0,-7.5],[-6.2,-6.7],[-5.5,-6.4],[-3.8,-6.6]],3.7,.13,mat(0x9b8a72,.9,.0),38);
+ makeOvalTop(g,-4.45,1.35,-3.45,4.0,1.45,timber);
+ for(const x of [-5.9,-3.0]){const leg=addBox(g,x,.65,-3.42,.13,1.25,.13,agedMetal);leg.rotation.z=x<-4.5?-.08:.08}
+ makeLaptop(g,-4.55,1.53,-3.45,.82,0x40534e);
+ // Small repair implements; warm, tactile, deliberately not a glowing lab.
+ for(let i=0;i<5;i++){const tool=addBox(g,-5.95+i*.62,2.6,-4.9,.09,.7,.08,i%2?agedMetal:timber);tool.rotation.z=(i-2)*.1;const handle=new THREE.Mesh(new THREE.SphereGeometry(.09,12,10),mat(i%2?0x9e8968:0x5a706c,.7,.0));handle.position.set(-5.95+i*.62,2.97,-4.9);add(g,handle)}
+ makePebbles(g,-7.2,-3.2,5,1.3,warmStone);
+ // Software bay: curved glass partition and an elegant work surface with a real display plane.
+ makeCurvedWall(g,[[5.3,-7.25],[6.2,-6.9],[6.9,-5.7],[7.0,-4.3]],4.0,.08,glassMat,42);
+ makeOvalTop(g,4.45,1.36,-3.5,3.75,1.34,paleTimber);
+ for(const x of [3.2,5.7])addBox(g,x,.67,-3.48,.12,1.3,.12,mat(0x7c8c81,.45,.2));
+ makeScreen(g,4.48,2.55,-4.05,2.15,1.25,makeScreenTexture('SPJM / DIGITAL','Web · sistemas · automatización'));
+ // A restrained living tree and a shallow water garden establish the calm center of the lobby.
+ makeTree(g,.25,0,-5.35,.92);
+ const waterMat=new THREE.MeshPhysicalMaterial({color:0x91aaa4,roughness:.12,metalness:.02,transmission:.55,transparent:true,opacity:.74,clearcoat:1,side:THREE.DoubleSide});
+ makeIrregularPool(g,0,3.45,6.7,3.2,waterMat);makePebbles(g,-4.0,3.1,8,2.2,limestone);makePebbles(g,4.15,3.5,8,2.0,warmStone);
+ // A low sculpted reception desk, with a subtle brass inlay rather than a floating hologram.
+ makeOvalTop(g,0,1.24,-1.95,4.65,1.52,warmStone);for(const x of [-1.55,1.55]){const foot=addBox(g,x,.62,-1.92,.34,1.05,.58,mat(0x756a58,.82,.03));foot.rotation.z=x<0?-.12:.12}
+ const signCanvas=document.createElement('canvas');signCanvas.width=900;signCanvas.height=260;const sx=signCanvas.getContext('2d');sx.fillStyle='rgba(0,0,0,0)';sx.clearRect(0,0,900,260);sx.fillStyle='#e8e0ce';sx.font='600 118px Arial';sx.textAlign='center';sx.fillText('SPJM',450,130);sx.font='500 29px Arial';sx.letterSpacing='8px';sx.fillText('TECH',450,190);const signTex=new THREE.CanvasTexture(signCanvas);signTex.colorSpace=THREE.SRGBColorSpace;
+ const plaque=new THREE.Mesh(new THREE.PlaneGeometry(2.25,.66),new THREE.MeshBasicMaterial({map:signTex,transparent:true,depthWrite:false}));plaque.position.set(0,1.67,-1.12);g.add(plaque);
+ // A slender path of light is reflected in the water; it is a lighting detail, not a neon motif.
+ const warmLight=new THREE.PointLight(0xe9d8b5,22,20,2);warmLight.position.set(0,5.1,-1.7);g.add(warmLight);
+ const hardwareGlow=new THREE.PointLight(0xc8a77d,13,10,2);hardwareGlow.position.set(-4.7,3.1,-3.0);g.add(hardwareGlow);
+ const softwareGlow=new THREE.PointLight(0xb3c9c1,12,10,2);softwareGlow.position.set(4.3,3.8,-3.2);g.add(softwareGlow);
+ addHotspot(g,-4.35,2.3,-4.72,4.1,4.2,()=>goTo(1));addHotspot(g,4.35,2.3,-4.72,4.1,4.2,()=>goTo(2));
+}
+
+function makeDarkBackdrop(parent,accent=0x91a58e){
+ const ground=new THREE.Mesh(new THREE.PlaneGeometry(24,22),mat(0x202a28,.94,.02,{map:darkStoneMap,bumpMap:darkStoneMap,bumpScale:.04}));ground.rotation.x=-Math.PI/2;ground.position.set(0,-.08,-1.6);add(parent,ground);
+ makeCurvedWall(parent,[[-9,-6],[-7,-5.2],[-3,-5.5],[0,-5.1],[3,-5.5],[7,-5.2],[9,-6]],6.2,.55,darkLimestone,72);
+ const rim=addTube(parent,[[-7.5,0,-4.7],[-6.7,2.8,-4.2],[-4.0,5.8,-4.1],[0,6.6,-4.2],[4.5,5.8,-4.1],[6.8,2.8,-4.2],[7.5,0,-4.7]],.1,accent,.38);rim.material=new THREE.MeshStandardMaterial({color:accent,roughness:.42,metalness:.22,emissive:accent,emissiveIntensity:.16,transparent:true,opacity:.4,depthWrite:false});
+}
+function makeRepairChapter(){
+ const g=new THREE.Group();g.position.z=-24;scene.add(g);makeDarkBackdrop(g,0x8babc0);
+ makeArch(g,{x:-1.8,y:0,z:-3.9,w:8.2,h:5.9,depth:.55,material:darkLimestone,innerW:.77,innerH:.88});
+ makeOvalTop(g,1.15,1.25,-1.15,5.9,2.25,mat(0x5c5143,.58,.16));for(const x of [-1.0,3.2])addBox(g,x,.63,-1.13,.16,1.25,.16,agedMetal);
+ makeLaptop(g,1.2,1.43,-1.13,1.22,0x293a38);
+ // A focused inspection lamp and individual tools form a legible repair workshop.
+ const lampBase=new THREE.Mesh(new THREE.CylinderGeometry(.24,.3,.16,24),agedMetal);lampBase.position.set(3.0,1.39,-1.35);add(g,lampBase);
+ const armCurve=new THREE.CatmullRomCurve3([[3,1.45,-1.35],[3.2,2.5,-1.5],[2.7,3.5,-1.7],[1.9,3.8,-1.8]].map(p=>V(...p)));add(g,new THREE.Mesh(new THREE.TubeGeometry(armCurve,44,.055,10,false),agedMetal));
+ const lamp=new THREE.Mesh(new THREE.SphereGeometry(.3,20,14),mat(0xd1b78a,.36,.15,{emissive:0x9b7544,emissiveIntensity:.22}));lamp.position.set(1.9,3.78,-1.8);add(g,lamp);
+ for(let i=0;i<6;i++){const x=-3.3+i*.67;const tool=addBox(g,x,2.2,-2.0,.08,.72,.08,i%2?agedMetal:timber);tool.rotation.z=(i-2.5)*.12}
+ makeIrregularPool(g,-3.6,-2.0,4.4,2.0,new THREE.MeshPhysicalMaterial({color:0x30484a,roughness:.2,metalness:.12,transparent:true,opacity:.5}));
+ const light=new THREE.PointLight(0x8baec0,24,18,2);light.position.set(-4,4,-2);g.add(light);stageLights[1]=light;
+}
+function makeDigitalChapter(){
+ const g=new THREE.Group();g.position.z=-48;scene.add(g);makeDarkBackdrop(g,0x9bb9ac);
+ // A series of translucent, curved panes creates depth without the cliché of stacked server cabinets.
+ for(let i=0;i<4;i++){const x=-4.8+i*3.2;makeCurvedWall(g,[[x,-4.4],[x+.55,-3.2],[x+.25,-1.2],[x+.9,.4]],4.5,.08,i%2?glassMat:darkGlass,38)}
+ makeOvalTop(g,0,1.25,-1.2,6.4,2.0,mat(0x615b4c,.56,.14));for(const x of [-2.2,2.2])addBox(g,x,.63,-1.15,.13,1.25,.13,agedMetal);
+ makeScreen(g,0,2.72,-2.15,3.7,2.15,makeScreenTexture('DIGITAL SPACE','Diseño · sistemas · automatización'));
+ const nodeMat=new THREE.MeshStandardMaterial({color:0x9bbcb0,roughness:.25,metalness:.08,emissive:0x38574d,emissiveIntensity:.26});
+ const nodes=[[-4,3.4,-2.5],[-2.8,4.2,-2.7],[-1.7,3.5,-2.9],[2.1,4.0,-2.7],[3.3,3.2,-2.9],[4.5,4.0,-2.7]];for(const p of nodes){const n=new THREE.Mesh(new THREE.SphereGeometry(.075,14,10),nodeMat);n.position.set(...p);add(g,n)}
+ for(let i=0;i<nodes.length-1;i+=2){const c=new THREE.CatmullRomCurve3([V(...nodes[i]),V((nodes[i][0]+nodes[i+1][0])/2,4.8,-3.2),V(...nodes[i+1])]);add(g,new THREE.Mesh(new THREE.TubeGeometry(c,24,.012,6,false),new THREE.MeshBasicMaterial({color:0xa4c2b2,transparent:true,opacity:.5}))) }
+ const light=new THREE.PointLight(0x8eb8a8,22,19,2);light.position.set(2,4,-2);g.add(light);stageLights[2]=light;
+}
+function makeCapabilityChapter(){
+ const g=new THREE.Group();g.position.z=-72;scene.add(g);makeDarkBackdrop(g,0x9a9bb6);
+ const specs=[{x:-4.4,label:'GESTIÓN',sub:'Sistemas y control'},{x:0,label:'EXPERIENCIAS WEB',sub:'Diseño e interacción'},{x:4.4,label:'AUTOMATIZACIÓN',sub:'Datos y procesos'}];
+ for(let i=0;i<specs.length;i++){
+  const s=specs[i],stone=i===1?limestone:darkLimestone;const arch=makeArch(g,{x:s.x,y:0,z:-1.75-i*.12,w:3.25,h:4.25,depth:.4,material:stone,innerW:.7,innerH:.78});
+  const plinth=new THREE.Mesh(new THREE.SphereGeometry(1,28,22),mat(i===1?0x77796b:0x404b45,.84,.05));plinth.position.set(s.x,1.02,-.5);plinth.scale.set(1.35,.48,.88);add(g,plinth);
+  if(i===0)makeLaptop(g,s.x,1.48,-.55,.58,0x354a43);
+  if(i===1)makeScreen(g,s.x,1.9,-.6,1.45,.92,makeScreenTexture('WEB','Experiencias digitales'));
+  if(i===2){for(let k=0;k<4;k++){const peb=new THREE.Mesh(new THREE.SphereGeometry(.2,16,12),mat(0x91a899,.42,.12,{emissive:0x263e34,emissiveIntensity:.12}));peb.position.set(s.x-.5+k*.34,1.55+(k%2)*.34,-.58);add(g,peb)}}
+ }
+ const light=new THREE.PointLight(0x9f9dbb,18,20,2);light.position.set(0,5,-1);g.add(light);stageLights[3]=light;
+}
+function makeProcessChapter(){
+ const g=new THREE.Group();g.position.z=-96;scene.add(g);makeDarkBackdrop(g,0xc6b18f);
+ // Three successive carved stone arches read as places to pause, not floating UI cards.
+ const xs=[-4.2,0,4.2],titles=['ESCUCHAMOS','PROPONEMOS','RESOLVEMOS'];
+ xs.forEach((x,i)=>{const m=i===1?warmStone:darkLimestone;makeArch(g,{x,y:0,z:-2.3-i*.18,w:3.7,h:4.7,depth:.42,material:m,innerW:.68,innerH:.78});const puddle=new THREE.Mesh(new THREE.CircleGeometry(1.35,56),new THREE.MeshPhysicalMaterial({color:0x556a66,roughness:.18,metalness:.08,transparent:true,opacity:.54}));puddle.rotation.x=-Math.PI/2;puddle.position.set(x,.03,-.1);add(g,puddle);const pebble=new THREE.Mesh(new THREE.SphereGeometry(.32,20,16),mat(i===1?0xc8b99d:0x8c9585,.86,.03));pebble.position.set(x,1.0,-.35);pebble.scale.set(1.1,1.5,.9);add(g,pebble)});
+ const path=new THREE.CatmullRomCurve3([[-6,0,1],[ -4,0,.8],[-2,0,.5],[0,0,.3],[2,0,.5],[4,0,.8],[6,0,1]].map(p=>V(...p)));const pathMesh=new THREE.Mesh(new THREE.TubeGeometry(path,70,.055,8,false),new THREE.MeshStandardMaterial({color:0x8d9a87,roughness:.72}));add(g,pathMesh);
+ const light=new THREE.PointLight(0xc1a77d,21,22,2);light.position.set(0,4,-2);g.add(light);stageLights[4]=light;
+}
+function makePhilosophyChapter(){
+ const g=new THREE.Group();g.position.z=-120;scene.add(g);makeDarkBackdrop(g,0x9caa8f);
+ makeTree(g,1.45,0,-2.8,1.45);
+ makeCurvedWall(g,[[-7,-4.6],[-5.5,-3.8],[-2.5,-3.3],[0,-3.6],[3,-3.3],[5.8,-3.9],[7,-4.8]],4.2,.45,darkLimestone,64);
+ const waterMat=new THREE.MeshPhysicalMaterial({color:0x344c48,roughness:.13,metalness:.06,transparent:true,opacity:.62,clearcoat:1});makeIrregularPool(g,0,1.35,10,3.7,waterMat);
+ const light=new THREE.PointLight(0xa2b99b,22,22,2);light.position.set(-2,5,-2);g.add(light);stageLights[5]=light;
+}
+function makeContactChapter(){
+ const g=new THREE.Group();g.position.z=-144;scene.add(g);makeDarkBackdrop(g,0xc8b99d);
+ makeArch(g,{x:0,y:0,z:-4.1,w:9.4,h:6.5,depth:.7,material:darkLimestone,innerW:.76,innerH:.84});
+ makeOvalTop(g,0,1.3,-1.6,5.8,1.9,mat(0x675d4d,.6,.12));for(const x of [-1.9,1.9])addBox(g,x,.65,-1.58,.14,1.3,.14,agedMetal);
+ const sign=makeScreenTexture('SPJM TECH','La Piedad · Michoacán');makeScreen(g,0,2.55,-2.5,2.8,.95,sign);
+ makeIrregularPool(g,0,2.1,8.2,2.8,new THREE.MeshPhysicalMaterial({color:0x425b55,roughness:.14,metalness:.06,transparent:true,opacity:.58}));
+ const light=new THREE.PointLight(0xc8a77b,26,24,2);light.position.set(0,4.4,-2);g.add(light);stageLights[6]=light;
+}
 function createWorld(){
- scene=new THREE.Scene();scene.background=new THREE.Color(0x071019);scene.fog=new THREE.FogExp2(0x071019,.0058);
- camera=new THREE.PerspectiveCamera(isMobile?55:48,innerWidth/innerHeight,.1,250);camera.position.set(0,isMobile?3.25:3.3,isMobile?7.7:7.6);
- scene.add(new THREE.HemisphereLight(0xb5d9e9,0x08131d,1.55));const key=new THREE.DirectionalLight(0xd7eef5,1.45);key.position.set(-6,10,8);scene.add(key);
- const leftGlow=new THREE.PointLight(0x3995ff,48,45);leftGlow.position.set(-6,5,1);scene.add(leftGlow);const rightGlow=new THREE.PointLight(0x55e2c0,43,42);rightGlow.position.set(6,5,-17);scene.add(rightGlow);
- // One continuous reflective gallery. Different bays evolve along the same architectural spine.
- const floorGeo=new THREE.PlaneGeometry(20,145,isMobile?12:20,isMobile?48:82);floorGeo.rotateX(-Math.PI/2);floorBase=floorGeo.attributes.position.array.slice();floorMesh=new THREE.Mesh(floorGeo,new THREE.MeshPhysicalMaterial({color:0x142d3c,metalness:.77,roughness:.2,clearcoat:1,clearcoatRoughness:.16}));floorMesh.position.set(0,-.08,-53);scene.add(floorMesh);
- const baseFloor=new THREE.Mesh(new THREE.PlaneGeometry(21,148),new THREE.MeshBasicMaterial({color:0x07131d}));baseFloor.rotation.x=-Math.PI/2;baseFloor.position.set(0,-.13,-53);scene.add(baseFloor);
- // Inlaid guide rails on the floor lead the eye through the whole route.
- for(const x of [-8.7,-8.05,8.05,8.7])tube(scene,[[x,.025,9],[x,.025,-25],[x,.025,-72],[x,.025,-124]],.018,x<0?0x3995ff:0x55e2c0,.72);
- for(let z=7;z>-128;z-=4.6){const line=box(scene,0,.012,z,15.6,.012,.025,metal(0x31536a,.42,.35,0x123a4f,.25));line.material.transparent=true;line.material.opacity=.25}
- // Sculpted arch ribs and side fins (same gallery through all chapters).
- const ribMat=metal(0x203b4e,.26,.78,0x0b202e,.38),accentMat=new THREE.MeshBasicMaterial({color:0x55e2c0,transparent:true,opacity:.52});
- for(let z=4;z>-125;z-=9.2){const pts=[[-8,0,z],[-8,3.4,z],[-7,5.6,z],[-4.8,7.2,z],[0,7.55,z],[4.8,7.2,z],[7,5.6,z],[8,3.4,z],[8,0,z]];const curve=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)));const arch=new THREE.Mesh(new THREE.TubeGeometry(curve,90,.07,10,false),ribMat);scene.add(arch);const accent=new THREE.Mesh(new THREE.TubeGeometry(curve,90,.018,7,false),accentMat);accent.position.z=-.12;scene.add(accent);box(scene,-8.05,3.05,z,.22,6.1,.24,ribMat);box(scene,8.05,3.05,z,.22,6.1,.24,ribMat)}
- // Ceiling fins add depth but leave the signs unobstructed.
- for(let i=-5;i<=5;i++){const fin=box(scene,i*1.38,7.45,-53,.035,.035,145,metal(i%2?0x3995ff:0x55e2c0,.3,.6,i%2?0x123a77:0x0a4a40,.45))}
- for(let i=0;i<7;i++){const l=new THREE.PointLight([0x55e2c0,0x3995ff,0x55e2c0,0x8d82ff,0x3995ff,0x55e2c0,0x72d8d0][i],i===0?24:0,30,2);l.position.set(i%2?4:-4,4.8,-i*19-3);scene.add(l);stageLights.push(l)}
- const count=isMobile?440:920,positions=new Float32Array(count*3),colors=new Float32Array(count*3);particlesBase=new Float32Array(count*3);
- for(let i=0;i<count;i++){const x=(Math.random()-.5)*18.5,y=.6+Math.random()*7.4,z=8-Math.random()*137;positions.set([x,y,z],i*3);particlesBase.set([x,y,z],i*3);const col=new THREE.Color(Math.random()>.52?0x55e2c0:0x3995ff);colors.set([col.r,col.g,col.b],i*3)}
- const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(positions,3));pg.setAttribute('color',new THREE.BufferAttribute(colors,3));particles=new THREE.Points(pg,new THREE.PointsMaterial({size:isMobile?.025:.032,vertexColors:true,transparent:true,opacity:.68,depthWrite:false,blending:THREE.AdditiveBlending}));scene.add(particles);
+ scene=new THREE.Scene();const entryBg=new THREE.Color(0xb9c1ae);scene.background=entryBg.clone();scene.fog=new THREE.FogExp2(entryBg,.0032);
+ camera=new THREE.PerspectiveCamera(mobile?70:48,innerWidth/innerHeight,.1,230);
+ scene.add(new THREE.HemisphereLight(0xf1eddd,0x475047,1.48));
+ const key=new THREE.DirectionalLight(0xffefda,mobile?1.6:2.25);key.position.set(-7,11,9);key.castShadow=!mobile;key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-14;key.shadow.camera.right=14;key.shadow.camera.top=12;key.shadow.camera.bottom=-12;key.shadow.bias=-.00022;scene.add(key);
+ const fill=new THREE.DirectionalLight(0xb8c9b8,.72);fill.position.set(7,6,-8);scene.add(fill);
+ createReception();makeRepairChapter();makeDigitalChapter();makeCapabilityChapter();makeProcessChapter();makePhilosophyChapter();makeContactChapter();
+ const p=mobile?[[0,5.3,18.4],[1.0,3.8,-9.8],[-1.0,3.7,-33.8],[0,4.3,-57.8],[0,4.2,-81.8],[1.0,4.1,-105.8],[0,4.1,-129.8]]:[[0,4.65,13.8],[1.0,3.7,-10.2],[-1.0,3.65,-34.2],[0,4.1,-58.2],[0,4.05,-82.2],[1.0,4.0,-106.2],[0,4.0,-130.2]];
+ const t=mobile?[[0,2.9,-1.7],[1.0,2.3,-25.2],[-1.0,2.4,-49.2],[0,2.6,-73.2],[0,2.5,-97.2],[1.0,2.75,-121.2],[0,2.6,-145.2]]:[[0,2.8,-1.9],[1.0,2.25,-25.2],[-1.0,2.25,-49.2],[0,2.55,-73.2],[0,2.5,-97.2],[1.0,2.7,-121.2],[0,2.55,-145.2]];
+ positionCurve=new THREE.CatmullRomCurve3(p.map(v=>V(...v)),false,'centripetal');targetCurve=new THREE.CatmullRomCurve3(t.map(v=>V(...v)),false,'centripetal');
 }
-function makeEntry(){const g=addStageRoot(0);
- // Unseen-inspired reception atrium: pale stone, fluted side walls and a shallow reflecting pool.
- const stone=metal(0xc4d0cd,.7,.18,0x253a40,.04);for(const side of [-1,1]){box(g,side*8.55,3.35,-2.7,.24,6.7,12,stone);for(let i=0;i<18;i++)box(g,side*(7.7+i*.12),3.4,-2.7,.035,6.5,.18,metal(i%2?0xd5dcd7:0xaebdc0,.62,.2));}
- const basin=new THREE.Mesh(new THREE.PlaneGeometry(16.8,13.8,isMobile?12:18,isMobile?16:22),new THREE.MeshPhysicalMaterial({color:0x91aeb4,metalness:.52,roughness:.15,clearcoat:1,clearcoatRoughness:.12,transparent:true,opacity:.7}));basin.rotation.x=-Math.PI/2;basin.position.set(0,-.035,-1.6);g.add(basin);
- const plinthMat=metal(0x9eafb1,.28,.62,0x243f47,.12);for(const x of (isMobile?[0]:[-4.38,4.38])){const pl=box(g,x,.06,-2.65,isMobile?4.25:4.65,.18,3.8,plinthMat);const edge=box(g,x,.17,-2.65,isMobile?3.95:4.2,.025,3.25,metal(0x55e2c0,.18,.55,0x15584e,.8));}
- // Suspended SPJM sculpture: a luminous knot with fine orbital rings.
- const sculpture=new THREE.Group();sculpture.position.set(0,isMobile?5.55:5.65,-1.0);sculpture.scale.setScalar(isMobile?.58:1);g.add(sculpture);const knot=new THREE.Mesh(new THREE.TorusKnotGeometry(1.0,.045,220,12,2,3),new THREE.MeshPhysicalMaterial({color:0x55e2c0,metalness:.78,roughness:.17,emissive:0x0d5c50,emissiveIntensity:.7,clearcoat:1}));sculpture.add(knot);const ring1=new THREE.Mesh(new THREE.TorusGeometry(1.55,.014,8,130),new THREE.MeshBasicMaterial({color:0x3995ff,transparent:true,opacity:.8}));ring1.rotation.set(.8,.25,.1);sculpture.add(ring1);const ring2=ring1.clone();ring2.material=ring1.material.clone();ring2.material.color.set(0x55e2c0);ring2.rotation.set(1.45,.7,.6);ring2.scale.setScalar(1.16);sculpture.add(ring2);sculpture.userData.spin=.12;
- physicalPanel(g,{x:0,y:isMobile?6.45:3.25,z:2.05,w:isMobile?4.1:5.3,h:isMobile?1.05:1.48,accent:0x287c83,kicker:'LA PIEDAD · MICHOACÁN · MÉXICO',title:'SPJM TECH',titleSize:isMobile?70:83,titleY:isMobile?180:205,body:'Tecnología que conecta ideas y soluciones.',bodySize:isMobile?31:39,bodyMaxLines:1,light:true});
- const choices=isMobile?[
-  {x:0,y:3.42,accent:0x3995ff,kicker:'01 / HARDWARE',title:'SERVICIO TÉCNICO',titleSize:57,body:'Laptop · diagnóstico · mantenimiento',items:[],action:'ENTRAR AL ÁREA',url:'/servicio-tecnico'},
-  {x:0,y:.45,accent:0x287c83,kicker:'02 / SOFTWARE',title:'SOFTWARE & DESARROLLO',titleSize:49,body:'Web · sistemas · automatización',items:[],action:'ENTRAR AL ÁREA',url:'/software'}
- ]:[
-  {x:-4.38,y:2.28,accent:0x3995ff,kicker:'01 / HARDWARE',title:'SERVICIO\nTÉCNICO',titleSize:73,body:'Mantenimiento, diagnóstico y reparación de laptops.',items:['Formateo y optimización','Upgrades y mantenimiento'],action:'ENTRAR AL ÁREA',url:'/servicio-tecnico'},
-  {x:4.38,y:2.28,accent:0x287c83,kicker:'02 / SOFTWARE',title:'SOFTWARE &\nDESARROLLO',titleSize:66,body:'Soluciones digitales para personas y negocios.',items:['Páginas web y sistemas','Aplicaciones y automatización'],action:'ENTRAR AL ÁREA',url:'/software'}
- ];
- for(const c of choices){const portal=new THREE.Group();portal.position.set(c.x,c.y,isMobile?-2.35:-2.55);g.add(portal);const w=isMobile?3.85:4.36,h=isMobile?2.35:3.35;const archPts=[[-w/2,-h/2,0],[-w/2,h/2-.45,0],[-w*.34,h/2+.08,0],[0,h/2+.2,0],[w*.34,h/2+.08,0],[w/2,h/2-.45,0],[w/2,-h/2,0]];tube(portal,archPts,.045,c.accent,.98);physicalPanel(portal,{x:0,y:0,z:.04,w:isMobile?3.62:4.08,h:isMobile?2.16:3.12,accent:c.accent,kicker:c.kicker,title:c.title,titleSize:c.titleSize,titleY:isMobile?215:238,body:c.body,bodySize:isMobile?43:42,items:c.items,itemSize:34,action:c.action,light:true,onClick:()=>location.href=c.url});const base=new THREE.Mesh(new THREE.TorusGeometry(isMobile?.85:1.15,.025,10,80),new THREE.MeshBasicMaterial({color:c.accent,transparent:true,opacity:.78}));base.rotation.x=Math.PI/2;base.position.y=-h/2-.16;portal.add(base);const orbital=orb(portal,0,h/2+.37,-.1,.15,c.accent);orbital.userData.spin=.28;}
+function getProgress(){const y=window.scrollY;for(let i=0;i<chapters.length-1;i++){const a=chapters[i].offsetTop,b=chapters[i+1].offsetTop;if(y<=b)return i+THREE.MathUtils.clamp((y-a)/Math.max(1,b-a),0,1)}return chapters.length-1}
+function goTo(index){const el=chapters[Math.max(0,Math.min(chapters.length-1,index))];window.scrollTo({top:el.offsetTop,behavior:reduced?'auto':'smooth'});$('#mobileNav').classList.remove('open');$('#menuButton').setAttribute('aria-expanded','false');$('#menuButton').textContent='ZONAS +'}
+function updateHud(p){const stage=Math.max(0,Math.min(6,Math.floor(p+.08)));$('#chapterNo').textContent=String(stage).padStart(2,'0')+' / 06';$('#chapterName').textContent=names[stage];$('#chapterBar').style.width=(THREE.MathUtils.clamp(p/6,0,1)*100)+'%';$('#progress i').style.width=(THREE.MathUtils.clamp(p/6,0,1)*100)+'%';$$('[data-go]').forEach(b=>b.classList.toggle('active',Number(b.dataset.go)===stage));$('#scrollHint').style.opacity=p<.3?'1':'.55';document.body.classList.toggle('is-entry',stage===0)}
+function toast(message){const el=$('#toast');el.textContent=message;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),3600)}
+function openService(which){const url=SERVICE_LINKS[which];if(url){window.location.href=url}else toast('Configura la dirección de esta área en SERVICE_LINKS antes de publicar.')}
+function contact(){if(CONTACT.whatsapp){window.open('https://wa.me/'+CONTACT.whatsapp,'_blank','noopener')}else if(CONTACT.email){window.location.href='mailto:'+CONTACT.email}else toast('Añade el WhatsApp o correo de SPJM en CONTACT antes de publicar.')}
+function bindUI(){
+ $$('[data-go]').forEach(b=>b.addEventListener('click',()=>goTo(Number(b.dataset.go))));$$('[data-service]').forEach(b=>b.addEventListener('click',()=>openService(b.dataset.service)));
+ $('#home').addEventListener('click',e=>{e.preventDefault();goTo(0)});$('#homeButton').addEventListener('click',()=>goTo(0));$('#contactButton').addEventListener('click',contact);
+ $('#menuButton').addEventListener('click',()=>{const open=$('#mobileNav').classList.toggle('open');$('#menuButton').setAttribute('aria-expanded',String(open));$('#menuButton').textContent=open?'ZONAS ×':'ZONAS +'});
+ addEventListener('scroll',()=>{targetProgress=getProgress();updateHud(targetProgress)},{passive:true});updateHud(0);
 }
-function makeLaptop(parent){const g=new THREE.Group();g.position.set(3.25,.12,-21.5);parent.add(g);const plinth=new THREE.Mesh(new THREE.CylinderGeometry(1.55,1.72,.25,64),metal(0x1c3446,.2,.84,0x0b2838,.25));plinth.position.y=.12;g.add(plinth);const base=box(g,0,.55,0,2.55,.13,1.74,metal(0x9babb5,.2,.9,0x182c3b,.16));base.rotation.x=-.035;const bezel=box(g,0,1.48,-.72,2.52,1.78,.13,metal(0x9aabb8,.2,.85,0x142c3b,.18));bezel.rotation.x=-.08;const tex=makeSignTexture({kicker:'SPJM / HARDWARE LAB',title:'DIAGNÓSTICO',titleSize:64,titleY:270,body:'Temperatura · memoria · almacenamiento',bodySize:38,items:['Rendimiento','Estado del equipo'],itemSize:31,accent:'#3995ff'});const screen=new THREE.Mesh(new THREE.PlaneGeometry(2.34,1.6),new THREE.MeshBasicMaterial({map:tex,toneMapped:false}));screen.position.set(0,1.48,-.645);screen.rotation.x=-.08;g.add(screen);for(let r=0;r<5;r++)for(let c=0;c<13;c++)box(g,-1.08+c*.18,.63,.52-r*.17,.13,.02,.09,metal(0x344e60,.5,.5));g.userData.floatY=.12;g.userData.floatAmp=.025;return g}
-function makeHardware(){const g=addStageRoot(1);if(isMobile){physicalPanel(g,{x:0,y:5.35,z:-19.5,w:4.15,h:2.7,accent:0x3995ff,kicker:'01 / HARDWARE & SUPPORT',title:'CUIDADO PARA\nTU EQUIPO',titleSize:61,titleY:220,body:'Revisión técnica y soluciones claras.',bodySize:42,items:['Diagnóstico','Mantenimiento','Formateo y upgrades'],itemSize:34,action:'VER SERVICIOS',onClick:()=>location.href='/servicio-tecnico'});makeLaptop(g);physicalPanel(g,{x:0,y:1.1,z:-25.5,w:3.9,h:1.95,accent:0x55e2c0,kicker:'SERVICIO',title:'REPARAR · MEJORAR',titleSize:43,titleY:230,body:'Atención clara y práctica.',bodySize:39})}else{physicalPanel(g,{x:-4.05,y:3.2,z:-19.5,w:4.85,h:3.5,accent:0x3995ff,kicker:'01 / HARDWARE & SUPPORT',title:'CUIDADO PARA\nTU EQUIPO',titleSize:69,titleY:220,body:'Revisión técnica y soluciones claras para tu laptop.',bodySize:42,items:['Diagnóstico de fallas','Limpieza y mantenimiento','Formateo y optimización','Memoria y almacenamiento'],itemSize:33,action:'VER SERVICIOS',onClick:()=>location.href='/servicio-tecnico'});makeLaptop(g);physicalPanel(g,{x:4.05,y:2.75,z:-24.5,w:3.85,h:2.35,accent:0x55e2c0,kicker:'MANTENIMIENTO',title:'REPARAR.\nMEJORAR.',titleSize:58,titleY:230,body:'Trabajo explicado sin complicaciones.',bodySize:35})}for(let i=0;i<5;i++){const p=[];for(let j=0;j<25;j++){const q=j/24;p.push([(isMobile?0:3.25)+Math.sin(q*5+i*.55)*(.32+i*.06),2.4+q*1.8,-21.9+Math.cos(q*4+i*.3)*.24])}tube(g,p,.013,i%2?0x55e2c0:0x3995ff,.62)}}
-function makeSoftware(){const g=addStageRoot(2);if(isMobile){physicalPanel(g,{x:0,y:5.25,z:-38.5,w:4.15,h:2.75,accent:0x55e2c0,kicker:'02 / SOFTWARE & DEVELOPMENT',title:'IDEAS QUE SE\nVUELVEN SISTEMAS',titleSize:56,titleY:218,body:'Soluciones digitales para simplificar procesos.',bodySize:40,items:['Páginas web','Sistemas y bases de datos','Automatización'],itemSize:32,action:'EXPLORAR SOFTWARE',onClick:()=>location.href='/software'});const rackGroup=new THREE.Group();rackGroup.position.set(-1.6,0,-42);g.add(rackGroup);for(let n=0;n<2;n++){box(rackGroup,n*1.3,2.05,0,.98,4.1,.8,metal(0x142e40,.25,.82,0x0b2032,.35));for(let row=0;row<7;row++)box(rackGroup,n*1.3,3.55-row*.48,.43,.7,.2,.035,metal(0x25485c,.35,.5,row%2?0x0e5c50:0x123e77,.7))}const screen= new THREE.Group();screen.position.set(1.75,1.65,-42.5);g.add(screen);const tex=makeSignTexture({kicker:'DIGITAL LAB',title:'WEB · DATA',titleSize:68,titleY:250,body:'Interfaces, datos y procesos.',bodySize:42,accent:'#55e2c0'});box(screen,0,0,0,2.45,1.75,.14,metal(0x8ba2af,.2,.86));const face=new THREE.Mesh(new THREE.PlaneGeometry(2.3,1.6),new THREE.MeshBasicMaterial({map:tex,toneMapped:false}));face.position.z=.085;screen.add(face)}else{physicalPanel(g,{x:0,y:3.45,z:-38.5,w:5.15,h:3.55,accent:0x55e2c0,kicker:'02 / SOFTWARE & DEVELOPMENT',title:'IDEAS QUE\nSE VUELVEN\nSISTEMAS',titleSize:61,titleY:195,body:'Diseñamos herramientas digitales para simplificar procesos.',bodySize:36,items:['Páginas web y aplicaciones','Sistemas administrativos','Bases de datos','Automatización'],itemSize:30,action:'EXPLORAR SOFTWARE',onClick:()=>location.href='/software'});const rackGroup=new THREE.Group();rackGroup.position.set(-4.35,0,-40.6);g.add(rackGroup);for(let n=0;n<3;n++){box(rackGroup,n*1.3,2.4,0,1.02,4.8,.9,metal(0x142e40,.25,.82,0x0b2032,.35));const outline=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1.05,4.84,.94)),new THREE.LineBasicMaterial({color:n%2?0x55e2c0:0x3995ff}));outline.position.set(n*1.3,2.4,0);rackGroup.add(outline);for(let row=0;row<8;row++){box(rackGroup,n*1.3,4.25-row*.49,.48,.73,.21,.035,metal(0x25485c,.35,.5,row%2?0x0e5c50:0x123e77,.7));for(let k=0;k<3;k++){const led=new THREE.Mesh(new THREE.SphereGeometry(.025,8,6),new THREE.MeshBasicMaterial({color:k%2?0x55e2c0:0x3995ff}));led.position.set(n*1.3-.24+k*.22,4.25-row*.49,.53);rackGroup.add(led)}}}const monitorData=[{x:4.2,y:4.2,title:'WEB',body:'Interfaces adaptables.',accent:0x3995ff},{x:4.2,y:1.75,title:'SISTEMAS',body:'Datos y procesos.',accent:0x55e2c0}];for(const item of monitorData){const m=new THREE.Group();m.position.set(item.x,item.y,-41.5);g.add(m);box(m,0,0,0,2.8,1.95,.15,metal(0x8ba2af,.2,.86));const tex=makeSignTexture({kicker:'DIGITAL LAB',title:item.title,titleSize:78,titleY:285,body:item.body,bodySize:43,accent:'#'+new THREE.Color(item.accent).getHexString()});const face=new THREE.Mesh(new THREE.PlaneGeometry(2.62,1.77),new THREE.MeshBasicMaterial({map:tex,toneMapped:false}));face.position.z=.085;m.add(face);box(m,0,-1.1,0,.18,.44,.2,metal(0x557082,.2,.8))}}}
-function projectDisplay(parent,x,z,color,kicker,title,body){const g=new THREE.Group();g.position.set(x,2.85,z);parent.add(g);box(g,0,0,0,3.9,3.0,.22,metal(0x193347,.22,.82,color,.14));const tex=makeSignTexture({kicker,title,titleSize:72,titleY:258,body,bodySize:42,action:'CAPACIDAD SPJM',accent:'#'+new THREE.Color(color).getHexString()});const face=new THREE.Mesh(new THREE.PlaneGeometry(3.74,2.84),new THREE.MeshBasicMaterial({map:tex,toneMapped:false}));face.position.z=.125;g.add(face);const ring=new THREE.Mesh(new THREE.TorusGeometry(.7,.018,8,64),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.7}));ring.position.set(1.12,1.05,.18);g.add(ring);return g}
-function makeCapabilities(){const g=addStageRoot(3);if(isMobile){physicalPanel(g,{x:0,y:6.1,z:-57.5,w:4.05,h:1.55,accent:0x9b8cff,kicker:'03 / CAPACIDADES',title:'LO QUE PODEMOS CREAR',titleSize:47,titleY:215,body:'Ejemplos de soluciones digitales.',bodySize:37});projectDisplay(g,0,-60,0x3995ff,'01 / SISTEMAS','SISTEMAS\nDE GESTIÓN','Inventarios, registros y control.');projectDisplay(g,0,-65,0x55e2c0,'02 / WEB','EXPERIENCIAS\nWEB','Sitios e interfaces digitales.');projectDisplay(g,0,-70,0x9b8cff,'03 / AUTOMATION','AUTOMATIZACIÓN','Flujos de trabajo más simples.')}else{physicalPanel(g,{x:0,y:6.0,z:-57.5,w:6.0,h:1.72,accent:0x9b8cff,kicker:'03 / CAPACIDADES',title:'DE LA IDEA A LO FUNCIONAL',titleSize:49,titleY:216,body:'Ejemplos de soluciones que podemos desarrollar.',bodySize:35});projectDisplay(g,-4.05,-60,0x3995ff,'01 / SISTEMAS','SISTEMAS\nDE GESTIÓN','Inventarios, registros y control de operaciones.');projectDisplay(g,0,-60,0x55e2c0,'02 / WEB','EXPERIENCIAS\nWEB','Sitios, interfaces y presencia digital.');projectDisplay(g,4.05,-60,0x9b8cff,'03 / AUTOMATION','AUTOMATIZACIÓN','Flujos de trabajo y tareas repetitivas.')}}
-function makeProcess(){const g=addStageRoot(4);physicalPanel(g,{x:0,y:isMobile?6.2:6.0,z:-76.5,w:isMobile?4.05:5.9,h:isMobile?1.52:1.68,accent:0x3995ff,kicker:'04 / CÓMO TRABAJAMOS',title:'UN PROCESO CLARO',titleSize:isMobile?48:55,titleY:215,body:'Acompañamiento directo en cada etapa.',bodySize:37});const data=isMobile?[[0,'01','ESCUCHAMOS','Entendemos lo que necesitas.',-78.5],[0,'02','PROPONEMOS','Definimos solución y alcance.',-83.5],[0,'03','RESOLVEMOS','Desarrollamos y probamos.',-88.5]]:[[-4.3,'01','ESCUCHAMOS','Entendemos tu necesidad y el resultado que buscas.',-78.5],[0,'02','PROPONEMOS','Definimos solución, alcance y presupuesto.',-78.5],[4.3,'03','RESOLVEMOS','Desarrollamos, probamos y explicamos el resultado.',-78.5]];for(const [x,n,title,body,z] of data){const pillar=new THREE.Group();pillar.position.set(x,2.55,z);g.add(pillar);box(pillar,0,-.82,0,.16,2.5,.16,metal(0x34546b,.24,.8,0x163b52,.4));orb(pillar,0,.65,0,.47,0x55e2c0);physicalPanel(pillar,{x:0,y:-1.35,z:.1,w:isMobile?3.9:3.85,h:2.05,accent:0x55e2c0,kicker:'ETAPA '+n,title,titleSize:50,titleY:250,body,bodySize:40})}}
-function makePhilosophy(){const g=addStageRoot(5);physicalPanel(g,{x:0,y:isMobile?4.4:3.5,z:-95.5,w:isMobile?4.1:5.9,h:isMobile?3.1:3.5,accent:0x55e2c0,kicker:'05 / FILOSOFÍA SPJM',title:'TECNOLOGÍA\nQUE RESUELVE.',titleSize:isMobile?63:72,titleY:232,body:'Herramientas útiles. Comunicación clara.',bodySize:39,items:['Cuidamos los detalles','Explicamos sin complicaciones','Buscamos soluciones prácticas'],itemSize:31});for(let i=0;i<3;i++){const x=isMobile?0:-4.7+i*4.7;const y=isMobile?1.0:2.1;const z=isMobile?-99.5-i*1.4:-98;orb(g,x,y,z,.48,i===1?0x3995ff:0x55e2c0);const r=new THREE.Mesh(new THREE.TorusGeometry(.8,.014,8,80),new THREE.MeshBasicMaterial({color:i===1?0x3995ff:0x55e2c0,transparent:true,opacity:.64}));r.position.set(x,y,z);r.rotation.x=Math.PI/2.3;g.add(r)}}
-function makeContact(){const g=addStageRoot(6);physicalPanel(g,{x:0,y:isMobile?5.2:3.65,z:-114.5,w:isMobile?4.1:6.4,h:isMobile?2.7:3.55,accent:0x55e2c0,kicker:'06 / CONTACTO',title:'HABLEMOS DE\nTU PROYECTO.',titleSize:isMobile?62:72,titleY:235,body:'Cuéntanos qué necesitas. Encontremos el siguiente paso.',bodySize:38,items:['Servicio técnico','Desarrollo digital','La Piedad · Michoacán'],itemSize:31});const cards=isMobile?[{x:0,y:1.55,z:-118.0,w:3.9,title:'WHATSAPP',color:0x55e2c0,click:()=>{if(CONTACT.whatsapp)location.href='https://wa.me/'+CONTACT.whatsapp;else showToast('Configura CONTACT.whatsapp en el archivo antes de publicar.')}},{x:0,y:-.65,z:-121.0,w:3.9,title:'CORREO',color:0x3995ff,click:()=>{if(CONTACT.email)location.href='mailto:'+CONTACT.email;else showToast('Configura CONTACT.email en el archivo antes de publicar.')}}]:[{x:-3.65,y:1.65,z:-117.5,w:3.65,title:'WHATSAPP',color:0x55e2c0,click:()=>{if(CONTACT.whatsapp)location.href='https://wa.me/'+CONTACT.whatsapp;else showToast('Configura CONTACT.whatsapp en el archivo antes de publicar.')}},{x:3.65,y:1.65,z:-117.5,w:3.65,title:'CORREO',color:0x3995ff,click:()=>{if(CONTACT.email)location.href='mailto:'+CONTACT.email;else showToast('Configura CONTACT.email en el archivo antes de publicar.')}}];for(const c of cards)physicalPanel(g,{x:c.x,y:c.y,z:c.z,w:c.w,h:1.85,accent:c.color,kicker:'CONTACTO DIRECTO',title:c.title,titleSize:52,titleY:245,body:c.title==='WHATSAPP'?'Atención y consultas.':'Cuéntanos tu proyecto.',bodySize:39,action:c.title==='WHATSAPP'?'ABRIR':'ESCRIBIR',onClick:c.click})}
-
-function getProgress(){const y=scrollY;for(let i=0;i<chapters.length-1;i++){const a=chapters[i].offsetTop,b=chapters[i+1].offsetTop;if(y<=b)return i+THREE.MathUtils.clamp((y-a)/Math.max(1,b-a),0,1)}return 6}
-function navTo(index){const el=chapters[Math.max(0,Math.min(6,index))];window.scrollTo({top:el.offsetTop,behavior:reduced?'auto':'smooth'});$('#mobileNav').classList.remove('open');$('#menuButton').setAttribute('aria-expanded','false');$('#menuButton').textContent='ZONAS +'}
-function updateHUD(p){const stage=Math.max(0,Math.min(6,Math.floor(p+.08)));$('#chapterNumber').textContent=String(stage).padStart(2,'0')+' / 06';$('#chapterName').textContent=chapterNames[stage];$('#chapterFill').style.width=(p/6*100)+'%';$('#progressFill').style.width=(p/6*100)+'%';$('#scrollPrompt').style.opacity=p<.35?'1':'.48';$$('[data-go]').forEach(b=>b.classList.toggle('active',Number(b.dataset.go)===stage))}
-function bindNavigation(){$$('[data-go]').forEach(b=>b.addEventListener('click',()=>navTo(Number(b.dataset.go))));$('#brandHome').addEventListener('click',e=>{e.preventDefault();navTo(0)});$('#menuButton').addEventListener('click',()=>{const open=$('#mobileNav').classList.toggle('open');$('#menuButton').setAttribute('aria-expanded',String(open));$('#menuButton').textContent=open?'ZONAS ×':'ZONAS +'});addEventListener('scroll',()=>{targetProgress=getProgress();updateHUD(targetProgress)},{passive:true});updateHUD(0)}
-function bindWorld(){const c=$('#world');c.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;dragging=true;dragDistance=0;dragStart={x:e.clientX,y:e.clientY,scroll:scrollY};c.classList.add('dragging')});c.addEventListener('pointermove',e=>{pointerX=(e.clientX/innerWidth-.5)*2;pointerY=(e.clientY/innerHeight-.5)*2;if(dragging&&dragStart){const dx=e.clientX-dragStart.x,dy=e.clientY-dragStart.y;dragDistance+=Math.abs(dx)+Math.abs(dy);if(Math.abs(dx)>Math.abs(dy)*1.18){lookX=THREE.MathUtils.clamp(lookX-dx*.0021,-.42,.42);lookY=THREE.MathUtils.clamp(lookY+dy*.0012,-.18,.18)}dragStart={x:e.clientX,y:e.clientY,scroll:dragStart.scroll}}});const release=e=>{dragging=false;c.classList.remove('dragging');if(dragDistance<8&&Math.abs(scrollY-(dragStart?.scroll??scrollY))<5){const r=c.getBoundingClientRect();pointerNdc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1));raycaster.setFromCamera(pointerNdc,camera);const available=hitTargets.filter(h=>{for(let n=h.group;n;n=n.parent){if(!n.visible)return false}return true});const hit=raycaster.intersectObjects(available.map(h=>h.mesh),false)[0];if(hit)available.find(h=>h.mesh===hit.object)?.onClick?.()}dragStart=null};c.addEventListener('pointerup',release);c.addEventListener('pointercancel',()=>{dragging=false;dragStart=null;c.classList.remove('dragging')})}
-function revealByScroll(p,time){stageRoots.forEach((list,i)=>{const should=i===0||p>i-.48;for(const g of list){if(should&&!g.visible){g.visible=true;g.userData.revealAt=time;g.scale.setScalar(.92)}if(g.visible&&g.userData.revealAt!==undefined){const q=Math.min(1,(time-g.userData.revealAt)*3.4);g.scale.setScalar(.92+.08*(1-Math.pow(1-q,3)));if(q>=1)delete g.userData.revealAt}}})}
-function animate(){const dt=Math.min(clock.getDelta(),.04),time=clock.elapsedTime;targetProgress=getProgress();smoothProgress+=(targetProgress-smoothProgress)*(1-Math.exp(-dt*13));const t=THREE.MathUtils.clamp(smoothProgress/6,0,1);const desired=positionCurve.getPoint(t),focus=targetCurve.getPoint(t);camera.position.lerp(desired,1-Math.exp(-dt*15));focus.add(new THREE.Vector3(lookX+pointerX*.016,lookY-pointerY*.011,0));camera.lookAt(focus);revealByScroll(smoothProgress,time);
- const stage=Math.min(6,Math.floor(smoothProgress+.48));stageLights.forEach((l,i)=>l.intensity=THREE.MathUtils.damp(l.intensity,i===stage?28:1.2,2.8,dt));
- if(floorMesh){const a=floorMesh.geometry.attributes.position.array;for(let i=0;i<a.length;i+=3){const x=floorBase[i],z=floorBase[i+2];a[i+1]=floorBase[i+1]+Math.sin(x*.43+time*.56)*.018+Math.cos(z*.22-time*.42)*.024}floorMesh.geometry.attributes.position.needsUpdate=true;floorMesh.geometry.computeVertexNormals()}
- if(particles){const a=particles.geometry.attributes.position.array;for(let i=0;i<a.length;i+=3){a[i]=particlesBase[i]+Math.sin(time*.2+particlesBase[i+2]*.07)*.1;a[i+1]=particlesBase[i+1]+Math.cos(time*.24+particlesBase[i]*.18)*.08}particles.geometry.attributes.position.needsUpdate=true}
- scene.traverse(o=>{if(o.userData?.spin)o.rotation.y+=dt*o.userData.spin;if(o.userData?.floatY!==undefined)o.position.y=o.userData.floatY+Math.sin(time*.8+o.position.x)* (o.userData.floatAmp||.07)});updateHUD(smoothProgress);renderer.render(scene,camera)}
-const positionCurve=new THREE.CatmullRomCurve3([[0,isMobile?3.25:3.25,isMobile?7.7:7.6],[0,3.4,-9.5],[0,3.4,-28.5],[0,3.45,-47.5],[0,3.45,-66.5],[0,3.45,-85.5],[0,3.5,-104.5]].map(vec),false,'centripetal');
-const targetCurve=new THREE.CatmullRomCurve3([[0,isMobile?2.9:2.45,-.7],[0,isMobile?3.1:2.55,-19.5],[0,2.55,-38.5],[0,3.15,-57.5],[0,2.65,-76.5],[0,2.7,-95.5],[0,2.85,-114.5]].map(vec),false,'centripetal');
-function showToast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>el.classList.remove('show'),3400)}
-const audio=$('#ambient');function fadeAudio(target,duration=850){cancelAnimationFrame(audioRAF);const from=audio.volume,start=performance.now();const tick=now=>{const q=Math.min(1,(now-start)/duration);audio.volume=from+(target-from)*(q*q*(3-2*q));if(q<1)audioRAF=requestAnimationFrame(tick);else if(target===0)audio.pause()};audioRAF=requestAnimationFrame(tick)}
-async function toggleAudio(){try{if(audioEnabled){audioEnabled=false;fadeAudio(0,650)}else{audio.volume=0;await audio.play();audioEnabled=true;fadeAudio(Number($('#volume').value)/100,1100)}$('#soundButton').textContent=audioEnabled?'SONIDO ON':'SONIDO OFF';$('#soundButton').classList.toggle('active',audioEnabled);$('#soundButton').setAttribute('aria-pressed',String(audioEnabled))}catch(e){showToast('Comprueba que spjm-lounge-original.mp3 esté junto al HTML.')}}
-$('#soundButton').addEventListener('click',toggleAudio);$('#volume').addEventListener('input',e=>{if(audioEnabled){cancelAnimationFrame(audioRAF);audio.volume=Number(e.target.value)/100}});
-function resize(){if(!renderer)return;camera.aspect=innerWidth/innerHeight;camera.fov=isMobile?53:49;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,isMobile?1.25:1.7))}
-async function init(){try{await document.fonts.ready;renderer=new THREE.WebGLRenderer({canvas:$('#world'),antialias:!isMobile,alpha:false,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,isMobile?1.25:1.7));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;clock=new THREE.Clock();createWorld();makeEntry();makeHardware();makeSoftware();makeCapabilities();makeProcess();makePhilosophy();makeContact();camera.lookAt(0,2.45,-.7);bindNavigation();bindWorld();addEventListener('resize',resize);renderer.setAnimationLoop(animate)}catch(err){console.error('SPJM WebGL:',err);$('#fallback').classList.add('show');showToast('La experiencia 3D no pudo iniciarse en este navegador.')}}
+function bindWorld(){const canvas=$('#world');canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;dragging=true;dragStart={x:e.clientX,y:e.clientY,lookX,lookY};canvas.classList.add('dragging')});canvas.addEventListener('pointermove',e=>{pointerX=(e.clientX/innerWidth-.5)*2;pointerY=(e.clientY/innerHeight-.5)*2;if(dragging&&dragStart){const dx=e.clientX-dragStart.x,dy=e.clientY-dragStart.y;if(Math.abs(dx)>Math.abs(dy)*1.15){lookX=THREE.MathUtils.clamp(dragStart.lookX-dx*.00145,-.34,.34);lookY=THREE.MathUtils.clamp(dragStart.lookY+dy*.0008,-.12,.12)}}});const release=e=>{if(!dragStart)return;const moved=Math.hypot(e.clientX-dragStart.x,e.clientY-dragStart.y);dragging=false;canvas.classList.remove('dragging');if(moved<7){const rect=canvas.getBoundingClientRect();pointerNdc.set((e.clientX-rect.left)/rect.width*2-1,-((e.clientY-rect.top)/rect.height*2-1));raycaster.setFromCamera(pointerNdc,camera);const hits=clickTargets.filter(h=>h.root.visible);const hit=raycaster.intersectObjects(hits.map(h=>h.mesh),false)[0];if(hit)hits.find(h=>h.mesh===hit.object)?.onClick?.()}dragStart=null};canvas.addEventListener('pointerup',release);canvas.addEventListener('pointercancel',()=>{dragging=false;dragStart=null;canvas.classList.remove('dragging')})}
+function resize(){if(!renderer||!camera)return;camera.aspect=innerWidth/innerHeight;camera.fov=mobile?70:48;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1.05:1.45))}
+const bgEntry=new THREE.Color(0xb9c1ae),bgNight=new THREE.Color(0x10191a),tmpColor=new THREE.Color();
+function animate(){if(document.hidden)return;const dt=Math.min(clock.getDelta(),.04),time=clock.elapsedTime;targetProgress=getProgress();smoothProgress+=(targetProgress-smoothProgress)*(1-Math.exp(-dt*(reduced?25:8.5)));const t=THREE.MathUtils.clamp(smoothProgress/6,0,1);const pos=positionCurve.getPoint(t),focus=targetCurve.getPoint(t);camera.position.lerp(pos,1-Math.exp(-dt*10));focus.x+=lookX+pointerX*.01;focus.y+=lookY-pointerY*.007;camera.lookAt(focus);
+ const mood=THREE.MathUtils.smoothstep(smoothProgress,.15,1.0);tmpColor.copy(bgEntry).lerp(bgNight,mood);scene.background.copy(tmpColor);scene.fog.color.copy(tmpColor);scene.fog.density=.0032+mood*.012;
+ for(const a of animated){if(a.speed)a.object.rotation.y+=a.speed*dt;if(a.floatAmp)a.object.position.y=a.baseY+Math.sin(time*.7+a.baseY)*a.floatAmp;if(a.turn)a.object.rotation.z=Math.sin(time*.32)*a.turn}
+ renderer.render(scene,camera)}
+async function init(){try{
+ renderer=new THREE.WebGLRenderer({canvas:$('#world'),antialias:!mobile,alpha:false,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1.05:1.45));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;renderer.shadowMap.enabled=!mobile;renderer.shadowMap.type=THREE.PCFSoftShadowMap;clock=new THREE.Clock();createWorld();bindUI();bindWorld();addEventListener('resize',resize);document.body.classList.add('webgl-ready');renderer.setAnimationLoop(animate);updateHud(0);
+ }catch(error){console.error('SPJM WebGL initialization:',error);$('#fallback').classList.add('show');toast('La vista 3D no pudo iniciarse. Puedes entrar a las áreas desde los accesos alternativos.')}}
 init();
 </script>
 </body>
